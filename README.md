@@ -170,7 +170,7 @@ Source context supports manual audit; **evaluated detectors receive images alone
 ### Dataset Profile (V3 AI Cohort · 600 Images)
 
 <p align="center">
-  <img src="assets/dataset_profile_v3_ai.svg?v=20261208" alt="Image short-edge resolution and recorded source website distribution" width="96%" />
+  <img src="assets/dataset_profile_v3_ai.svg?v=20261208-2" alt="Image short-edge resolution and recorded source website distribution" width="96%" />
 </p>
 
 ---
