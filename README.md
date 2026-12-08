@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme_banner.svg" alt="WildAIGC-Bench — Can AI Image Detectors Handle the Wild?" width="100%" />
+<img src="assets/readme_banner.svg?v=20261208" alt="WildAIGC-Bench — Can AI Image Detectors Handle the Wild?" width="100%" />
 
 <h1>WildAIGC-Bench: Can AI Image Detectors Handle the Wild?</h1>
 
@@ -101,7 +101,7 @@
 **V3 Evaluation (`600 AI images + 638 real photographs`, processed view).** We report AI-image recall, real-image false-positive rate (FPR), and balanced accuracy together.
 
 <p align="center">
-  <img src="assets/v3_detection_tradeoff.svg" alt="V3 recall versus FPR tradeoff" width="96%" />
+  <img src="assets/v3_detection_tradeoff.svg?v=20261208" alt="V3 recall versus FPR tradeoff" width="96%" />
 </p>
 
 > **Key Takeaways:**
@@ -123,7 +123,7 @@
 | 10 | **B-Free** | Classifier | 66.60% | 36.33% | 3.13% | 35.83% | 81.17% |
 
 <p align="center">
-  <img src="assets/recall_overview_v3.svg" alt="V3 processed recall compared with external benchmark mean recall" width="96%" />
+  <img src="assets/recall_overview_v3.svg?v=20261208" alt="V3 processed recall compared with external benchmark mean recall" width="96%" />
 </p>
 
 > Explore all **24 evaluated models**, interactive scatter &amp; dumbbell plots, and the full 10-benchmark matrix on the [**Interactive Leaderboard**](https://yuzijian.github.io/WildAIGC-Bench/#evaluation) · [Full V3 Tables](docs/detailed-results.md) · [Cross-Benchmark Comparison](docs/cross-benchmark-v3.md) · [Archived V1 Results](docs/results-v1.md)
@@ -170,7 +170,7 @@ Source context supports manual audit; **evaluated detectors receive images alone
 ### Dataset Profile (V3 AI Cohort · 600 Images)
 
 <p align="center">
-  <img src="assets/dataset_profile_v3_ai.svg" alt="Image short-edge resolution and recorded source website distribution" width="96%" />
+  <img src="assets/dataset_profile_v3_ai.svg?v=20261208" alt="Image short-edge resolution and recorded source website distribution" width="96%" />
 </p>
 
 ---
