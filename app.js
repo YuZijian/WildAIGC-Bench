@@ -341,7 +341,7 @@
     // Label offsets to prevent overlap for key highlighted models
     const labelOffsets = {
       'Gemini-3.8-Flash': [11, -13],
-      'GPT-6.2-Astra': [-2, 23],
+      'GPT-6.2-Astra': [6, 22],
       'Kimi-K3': [11, -3],
       'DeepSeek-V4.1-Flash': [11, 12],
       'MiniMax-M3': [-10, -10],
