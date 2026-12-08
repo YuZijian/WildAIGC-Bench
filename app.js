@@ -340,9 +340,10 @@
 
     // Label offsets to prevent overlap for key highlighted models
     const labelOffsets = {
-      'Gemini-3.8-Flash': [11, -9],
+      'Gemini-3.8-Flash': [11, -13],
+      'GPT-6.2-Astra': [-2, 23],
       'Kimi-K3': [11, -3],
-      'DeepSeek-V4.1-Flash': [11, 11],
+      'DeepSeek-V4.1-Flash': [11, 12],
       'MiniMax-M3': [-10, -10],
       'GLM-5.3-Flash': [10, 4],
       'Qwen3.8-27B': [10, 4],
@@ -364,8 +365,8 @@
       const cy = yPos(r.processed_recall);
       const isMllm = r.family === 'mllm';
       const fill = isMllm ? '#2557c7' : '#d97706';
-      const isTop = r.method === 'Gemini-3.8-Flash' || r.method === 'Kimi-K3' || r.method === 'DeepSeek-V4.1-Flash';
-      const isFeatured = isTop || r.method === 'GPT-5.6-sol';
+      const isTop = r.method === 'GPT-6.2-Astra' || r.method === 'Gemini-3.8-Flash' || r.method === 'Kimi-K3';
+      const isFeatured = isTop || r.method === 'DeepSeek-V4.1-Flash' || r.method === 'GPT-5.6-sol';
       const rad = isTop ? 7.5 : isFeatured ? 6.8 : 5.8;
       const off = labelOffsets[r.method];
       const anchor = off && off[0] < 0 ? 'end' : 'start';
@@ -780,7 +781,7 @@
   // =========================================================================
   // 11. Fetch All Benchmark Data in Parallel
   // =========================================================================
-  const CACHE_VER = '20261208-2';
+  const CACHE_VER = '20261208-3';
   Promise.all([
     fetch(`assets/sample_examples.json?v=${CACHE_VER}`).then((r) => r.json()).catch(() => []),
     fetch(`assets/evaluation_v3.json?v=${CACHE_VER}`).then((r) => r.json()).catch(() => ({ rows: [] })),

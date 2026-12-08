@@ -64,7 +64,7 @@
     </g>
     <g transform="translate(416, 0)">
       <rect width="192" height="72" rx="12" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="1"/>
-      <text x="96" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#1B2230">24</text>
+      <text x="96" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#1B2230">25</text>
       <text x="96" y="55" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="500" fill="#687387">Evaluated Detectors</text>
     </g>
     <g transform="translate(624, 0)">
@@ -74,7 +74,7 @@
     </g>
     <g transform="translate(832, 0)">
       <rect width="192" height="72" rx="12" fill="url(#accentCard)" stroke="#BFD2F6" stroke-width="1.2"/>
-      <text x="96" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#2557C7">79.2%</text>
+      <text x="96" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#2557C7">79.3%</text>
       <text x="96" y="55" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#1E4CA3">Best Balanced Acc</text>
     </g>
   </g>

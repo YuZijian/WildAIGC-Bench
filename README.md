@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme_banner.svg?v=20261208" alt="WildAIGC-Bench — Can AI Image Detectors Handle the Wild?" width="100%" />
+<img src="assets/readme_banner.svg?v=20261208-3" alt="WildAIGC-Bench — Can AI Image Detectors Handle the Wild?" width="100%" />
 
 <h1>WildAIGC-Bench: Can AI Image Detectors Handle the Wild?</h1>
 
@@ -101,32 +101,32 @@
 **V3 Evaluation (`600 AI images + 638 real photographs`, processed view).** We report AI-image recall, real-image false-positive rate (FPR), and balanced accuracy together.
 
 <p align="center">
-  <img src="assets/v3_detection_tradeoff.svg?v=20261208" alt="V3 recall versus FPR tradeoff" width="96%" />
+  <img src="assets/v3_detection_tradeoff.svg?v=20261208-3" alt="V3 recall versus FPR tradeoff" width="96%" />
 </p>
 
 > **Key Takeaways:**
-> - **Balanced accuracy matters:** 🥇 **Gemini-3.8-Flash** leads overall with **79.22%** balanced accuracy (60.00% AI recall, 1.57% FPR), followed by 🥈 **Kimi-K3** (**77.10%**) and 🥉 **DeepSeek-V4.1-Flash** (**75.77%**), while **GLM-5.3-Flash** achieves the lowest FPR (**1.41%**). By contrast, **FakeVLM** reaches the highest recall (66.50%) only at a **49.53% FPR**.
+> - **Balanced accuracy matters:** 🥇 **GPT-6.2-Astra** leads overall with **79.27%** balanced accuracy (59.17% AI recall, lowest FPR at **0.63%** — only 4 false positives across 638 real photographs), closely followed by 🥈 **Gemini-3.8-Flash** (**79.22%**, 60.00% recall, 1.57% FPR) and 🥉 **Kimi-K3** (**77.10%**). By contrast, **FakeVLM** reaches the highest recall (66.50%) only at a **49.53% FPR**.
 > - **Severe in-the-wild drop:** Every evaluated detector drops sharply relative to its 9-benchmark external mean (−21 to −71 percentage points).
 > - **Shared blind spots:** On **37%** of circulating AI images, at least three-quarters of evaluated detectors predict *real*.
 
 | Rank | Method | Family | Balanced Acc &uarr; | AI Recall &uarr; | Real FPR &darr; | Raw Recall | Ext. 9-Bench Mean |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🥇 | **Gemini-3.8-Flash** | MLLM | **79.22%** | 60.00% | 1.57% | 63.67% | — |
-| 🥈 | **Kimi-K3** | MLLM | **77.10%** | 57.33% | 3.13% | 60.00% | — |
-| 🥉 | **DeepSeek-V4.1-Flash** | MLLM | **75.77%** | 57.33% | 5.80% | 60.17% | — |
-| 4 | **GLM-5.3-Flash** | MLLM | 72.54% | 46.50% | **1.41%** | 50.00% | 85.45% |
-| 5 | **MiniMax-M3** | MLLM | 72.44% | 61.50% | 16.61% | 61.50% | — |
-| 6 | **Qwen3.8-27B** | MLLM | 71.06% | 54.50% | 12.38% | 55.50% | 77.21% |
-| 7 | **GPT-5.6-sol** | MLLM | 69.39% | 40.50% | 1.72% | 46.33% | — |
-| 8 | **UniGenDet** | MLLM | 67.72% | 45.00% | 9.56% | 43.00% | 80.23% |
-| 9 | **Qwen3.6-35B-A3B** | MLLM | 67.64% | 37.17% | 1.88% | 39.17% | 69.18% |
-| 10 | **B-Free** | Classifier | 66.60% | 36.33% | 3.13% | 35.83% | 81.17% |
+| 🥇 | **GPT-6.2-Astra** | MLLM | **79.27%** | 59.17% | **0.63%** | 62.50% | — |
+| 🥈 | **Gemini-3.8-Flash** | MLLM | **79.22%** | 60.00% | 1.57% | 63.67% | — |
+| 🥉 | **Kimi-K3** | MLLM | **77.10%** | 57.33% | 3.13% | 60.00% | — |
+| 4 | **DeepSeek-V4.1-Flash** | MLLM | 75.77% | 57.33% | 5.80% | 60.17% | — |
+| 5 | **GLM-5.3-Flash** | MLLM | 72.54% | 46.50% | 1.41% | 50.00% | 85.45% |
+| 6 | **MiniMax-M3** | MLLM | 72.44% | 61.50% | 16.61% | 61.50% | — |
+| 7 | **Qwen3.8-27B** | MLLM | 71.06% | 54.50% | 12.38% | 55.50% | 77.21% |
+| 8 | **GPT-5.6-sol** | MLLM | 69.39% | 40.50% | 1.72% | 46.33% | — |
+| 9 | **UniGenDet** | MLLM | 67.72% | 45.00% | 9.56% | 43.00% | 80.23% |
+| 10 | **Qwen3.6-35B-A3B** | MLLM | 67.64% | 37.17% | 1.88% | 39.17% | 69.18% |
 
 <p align="center">
   <img src="assets/recall_overview_v3.svg?v=20261208" alt="V3 processed recall compared with external benchmark mean recall" width="96%" />
 </p>
 
-> Explore all **24 evaluated models**, interactive scatter &amp; dumbbell plots, and the full 10-benchmark matrix on the [**Interactive Leaderboard**](https://yuzijian.github.io/WildAIGC-Bench/#evaluation) · [Full V3 Tables](docs/detailed-results.md) · [Cross-Benchmark Comparison](docs/cross-benchmark-v3.md) · [Archived V1 Results](docs/results-v1.md)
+> Explore all **25 evaluated models**, interactive scatter &amp; dumbbell plots, and the full 10-benchmark matrix on the [**Interactive Leaderboard**](https://yuzijian.github.io/WildAIGC-Bench/#evaluation) · [Full V3 Tables](docs/detailed-results.md) · [Cross-Benchmark Comparison](docs/cross-benchmark-v3.md) · [Archived V1 Results](docs/results-v1.md)
 
 ---
 

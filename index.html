@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261208-2" />
-  <script defer src="app.js?v=20261208-2"></script>
+  <link rel="stylesheet" href="style.css?v=20261208-3" />
+  <script defer src="app.js?v=20261208-3"></script>
 </head>
 <body>
   <a class="skip-link" href="#overview">Skip to content</a>
@@ -162,7 +162,7 @@
             <span class="stat-label">Real-Image Controls</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">24</span>
+            <span class="stat-value">25</span>
             <span class="stat-label">Evaluated Detectors</span>
           </div>
           <div class="stat-card">
@@ -170,7 +170,7 @@
             <span class="stat-label">Confirmed Edit Pairs</span>
           </div>
           <div class="stat-card accent-stat">
-            <span class="stat-value">79.2%</span>
+            <span class="stat-value">79.3%</span>
             <span class="stat-label">Best Balanced Acc</span>
           </div>
         </div>
@@ -250,7 +250,7 @@
         <div class="findings-panel">
           <div class="findings-head">
             <span class="findings-tag">KEY EMPIRICAL FINDINGS · V3 (600 AI + 638 REAL)</span>
-            <h3>What happens when 24 detectors meet the wild?</h3>
+            <h3>What happens when 25 detectors meet the wild?</h3>
           </div>
           <div class="findings-grid">
             <div class="finding-item">
@@ -416,37 +416,37 @@
           <div class="section-eyebrow">04 &middot; EVALUATION &amp; LEADERBOARD</div>
           <h2>Detect the fake. <em>Trust the real.</em></h2>
           <p class="section-lead">
-            We evaluate 24 models (10 specialist visual classifiers + 14 multimodal LLMs) on V3 processed images. Balanced accuracy brings AI-image recall and real-image false alarms together into view.
+            We evaluate 25 models (10 specialist visual classifiers + 15 multimodal LLMs) on V3 processed images. Balanced accuracy brings AI-image recall and real-image false alarms together into view.
           </p>
         </div>
 
         <!-- Top-3 Highlight Strip -->
         <div class="podium-grid">
           <div class="podium-card podium-gold">
-            <div class="podium-rank">#1 Balanced Accuracy</div>
-            <div class="podium-name">Gemini-3.8-Flash</div>
+            <div class="podium-rank">#1 Balanced Acc &middot; Lowest FPR</div>
+            <div class="podium-name">GPT-6.2-Astra</div>
             <div class="podium-stats">
-              <span><strong>79.22%</strong> Bal. Acc</span>
-              <span>60.00% Recall</span>
-              <span><strong>1.57%</strong> FPR</span>
+              <span><strong>79.27%</strong> Bal. Acc</span>
+              <span>59.17% Recall</span>
+              <span><strong>0.63%</strong> FPR</span>
             </div>
           </div>
           <div class="podium-card podium-silver">
             <div class="podium-rank">#2 Balanced Accuracy</div>
+            <div class="podium-name">Gemini-3.8-Flash</div>
+            <div class="podium-stats">
+              <span><strong>79.22%</strong> Bal. Acc</span>
+              <span>60.00% Recall</span>
+              <span>1.57% FPR</span>
+            </div>
+          </div>
+          <div class="podium-card podium-bronze">
+            <div class="podium-rank">#3 Balanced Accuracy</div>
             <div class="podium-name">Kimi-K3</div>
             <div class="podium-stats">
               <span><strong>77.10%</strong> Bal. Acc</span>
               <span>57.33% Recall</span>
               <span>3.13% FPR</span>
-            </div>
-          </div>
-          <div class="podium-card podium-bronze">
-            <div class="podium-rank">#3 Balanced Accuracy</div>
-            <div class="podium-name">DeepSeek-V4.1-Flash</div>
-            <div class="podium-stats">
-              <span><strong>75.77%</strong> Bal. Acc</span>
-              <span>57.33% Recall</span>
-              <span>5.80% FPR</span>
             </div>
           </div>
         </div>
@@ -463,13 +463,13 @@
                 <button class="seg-btn active" type="button" data-scatter-zoom="focused" aria-pressed="true">Focused (FPR 0–30%)</button>
                 <button class="seg-btn" type="button" data-scatter-zoom="full" aria-pressed="false">Full Range (0–55%)</button>
               </div>
-              <button class="icon-link-btn" type="button" data-figure="assets/v3_detection_tradeoff.svg?v=20261125" data-title="Paper Figure: V3 Recall vs. FPR Trade-off">
+              <button class="icon-link-btn" type="button" data-figure="assets/v3_detection_tradeoff.svg?v=20261208-3" data-title="Paper Figure: V3 Recall vs. FPR Trade-off">
                 Paper Figure &#8599;
               </button>
             </div>
           </div>
           <div class="viz-legend-row">
-            <span><i class="swatch swatch-mllm"></i> Multimodal LLMs (14)</span>
+            <span><i class="swatch swatch-mllm"></i> Multimodal LLMs (15)</span>
             <span><i class="swatch swatch-clf"></i> Specialist Classifiers (10)</span>
             <span class="legend-note">Dashed diagonals show constant Balanced Accuracy contours (50%, 60%, 70%, 80%)</span>
           </div>
@@ -515,7 +515,7 @@
             <div class="lb-tabs" role="tablist" aria-label="Evaluation tables">
               <button class="lb-tab active" type="button" role="tab" id="v3Tab" aria-selected="true" aria-controls="v3Panel" data-panel="v3Panel">
                 WildAIGC-Bench V3 Leaderboard
-                <small>24 models &middot; Recall, FPR, Bal. Acc &amp; Crop &Delta;</small>
+                <small>25 models &middot; Recall, FPR, Bal. Acc &amp; Crop &Delta;</small>
               </button>
               <button class="lb-tab" type="button" role="tab" id="crossTab" aria-selected="false" aria-controls="crossPanel" data-panel="crossPanel">
                 Cross-Benchmark Matrix
