@@ -1,122 +1,197 @@
-![WildAIGC-Bench — Real stories. Fabricated images.](assets/readme_banner.svg)
+<div align="center">
 
-<p align="center">
-  <a href="https://yuzijian.github.io/WildAIGC-Bench/"><img src="https://img.shields.io/badge/Project_Page-Visit-496A96?style=flat-square&amp;labelColor=384355" alt="Project Page — Visit" height="28"></a>
-  &nbsp;
-  <a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Dataset-V3-557FA8?style=flat-square&amp;labelColor=384355" alt="Hugging Face Dataset — V3" height="28"></a>
-  &nbsp;
-  <a href="https://arxiv.org/abs/2610.28087"><img src="https://img.shields.io/badge/arXiv-2610.28087-B31B1B?style=flat-square&amp;labelColor=384355" alt="arXiv — 2610.28087" height="28"></a>
+<img src="assets/readme_banner.svg" alt="WildAIGC-Bench — Can AI Image Detectors Handle the Wild?" width="100%" />
+
+<h1>WildAIGC-Bench: Can AI Image Detectors Handle the Wild?</h1>
+
+<p>
+  <strong>Zijian Yu<sup>1</sup></strong>,
+  <strong>Hangwei Zhang<sup>1</sup></strong>,
+  <strong>Shunxing Chen<sup>1</sup></strong>,
+  <strong>Jun Lan<sup>1,&dagger;</sup></strong>,
+  <strong>Huijia Zhu<sup>1</sup></strong>,
+  <strong>Weiqiang Wang<sup>1</sup></strong>,
+  <strong>Jianfu Zhang<sup>2</sup></strong>
 </p>
 
-**WildAIGC-Bench** tests AI-image detection on photographic-looking images tied to real news events and online claims, collected after actual web and social-media circulation.
+<p>
+  <sup>1</sup> Ant Group &nbsp;&middot;&nbsp; <sup>2</sup> Shanghai Jiao Tong University &nbsp;&middot;&nbsp; <sup>&dagger;</sup> Corresponding Author
+</p>
 
-- **Broad coverage.** News websites, fact-checking sources and social media, spanning public figures, social affairs, disasters and everyday scenes. Images retain the conditions encountered in real online circulation.
-- **Timely updates.** Ongoing discovery, screening and preliminary annotation track newly circulating images. Human-reviewed additions enter future releases, while published evaluation sets remain fixed.
-- **Human-verified labels.** Each AI image is manually checked against image-specific evidence, including creator disclosures, platform watermarks or fact-checking findings. Real photographs are reviewed against their source provenance.
+<p>
+  <a href="https://yuzijian.github.io/WildAIGC-Bench/"><img src="https://img.shields.io/badge/Project_Page-WildAIGC--Bench-2557C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page" /></a>
+  <a href="https://arxiv.org/abs/2610.28087"><img src="https://img.shields.io/badge/arXiv-2610.28087-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv Paper" /></a>
+  <a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Dataset-V3_(1,238_Images)-0F766E?style=for-the-badge" alt="Hugging Face Dataset V3" /></a>
+  <a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Metadata_&_Rights-475569?style=for-the-badge" alt="License" /></a>
+</p>
 
-## News
+<p>
+  <a href="#-news">News</a> &nbsp;&bull;&nbsp;
+  <a href="#-in-the-wild-examples">Examples</a> &nbsp;&bull;&nbsp;
+  <a href="#-v3-leaderboard-highlights">Leaderboard</a> &nbsp;&bull;&nbsp;
+  <a href="#-quickstart">Quickstart</a> &nbsp;&bull;&nbsp;
+  <a href="#-construction-pipeline">Pipeline</a> &nbsp;&bull;&nbsp;
+  <a href="#-citation">Citation</a>
+</p>
 
-- 🚀 `2026.11.03` **V3 is released!** Adding **638 real photographs** alongside **600 AI images**, with confirmed reference relationships for a subset. [Dataset](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench)
+</div>
 
-- 🚀 `2026.10.30` **V2 is released!** Now **600 images**, with 193 new samples. [Dataset](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench)
-- 📄 `2026.10.20` Our **paper** is on arXiv: *Can AI Image Detectors Handle the Wild?* [Paper](https://arxiv.org/abs/2610.28087)
-- 🎉 `2026.10.15` **WildAIGC-Bench V1 is released** with **407 human-reviewed images**. [Dataset](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/0b043a1dd41e694749227af8610930cc86049747)
+---
 
-V3 adds real-image controls for false-positive evaluation alongside AI-image recall. Real labels are supported by photographic sources and human review; the complete editing history may not be known.
+**WildAIGC-Bench** is an event-driven, human-verified benchmark that evaluates AI-image detectors on photographic-looking fabrications and subtle local edits collected after **real news, fact-checking, and social-media circulation**.
 
-## Selected examples
+| Pillar | Description |
+| :--- | :--- |
+| **Broad Coverage** | Collected across 160+ news websites, fact-checking outlets, and social platforms—spanning public figures, social affairs, disasters, commercial campaigns, and everyday scenes with real-world compression & circulation artifacts. |
+| **Timely Updates** | Continuous multi-model discovery, screening, and preliminary annotation track newly circulating fabrications. Human-reviewed additions enter versioned releases (`V1` &rarr; `V2` &rarr; `V3`) while published evaluation sets remain frozen. |
+| **Human-Verified Labels** | Every AI image is audited against image-specific provenance (creator disclosures, platform watermarks, editing originals, or fact-checking findings). Real photographs are verified against photographic sources. **No detector is used for sample selection.** |
 
-| Animal story | Historical landmark | World Cup stadium |
-|:---:|:---:|:---:|
-| ![A viral service-dog story](assets/img_07a35ec18eeda070-display.jpg) | ![The Taj Mahal under construction](assets/img_9cf679023f3f7bd8-display.jpg) | ![Rainbow flags added to a World Cup stadium](assets/img_c8cb9fa489e4d903-display.jpg) |
+---
 
-| Retail poster | Hospital notice | Earthquake scene |
-|:---:|:---:|:---:|
-| ![Song Yuqi retail poster](assets/img_0fe24cc6e96245b8-display.png) | ![A hospital notice about AI diagnosis](assets/img_389d5651c4658339-display.jpg) | ![A purported historical earthquake scene](assets/img_ef07d6f200fb3139-display.webp) |
+## 🔥 News
 
-Illustrative AI-generated / edited examples from V1. [Explore images and source context →](https://yuzijian.github.io/WildAIGC-Bench/#dataset)
+- 🚀 **`2026.11.03`** — **WildAIGC-Bench V3 is released!** Adds **638 human-reviewed real photographs** alongside **600 AI images** (1,238 total), including **44 confirmed editing-original reference pairs**. [Explore V3 on Hugging Face &rarr;](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench)
+- 🚀 **`2026.10.30`** — **V2 is released** with **600 AI images** (+193 newly verified circulating samples).
+- 📄 **`2026.10.20`** — Technical report published on arXiv: [*WildAIGC-Bench: Can AI Image Detectors Handle the Wild?*](https://arxiv.org/abs/2610.28087)
+- 🎉 **`2026.10.15`** — **WildAIGC-Bench V1** released with **407 human-reviewed AI images**.
 
-## Detect the fake. Trust the real.
+---
 
-**V3 evaluation · 600 AI images + 638 real photographs.** We report AI recall, real-image false-positive rate and balanced accuracy together.
+## 🖼️ In-the-Wild Examples
 
-![V3 recall versus FPR: full-range overview and an expanded low-FPR comparison](assets/v3_detection_tradeoff.svg)
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/img_07a35ec18eeda070-display.jpg" alt="A viral service-dog story" height="190" /><br/>
+      <sub><strong>Animal Story</strong> · Viral service-dog claim</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img_9cf679023f3f7bd8-display.jpg" alt="The Taj Mahal under construction" height="190" /><br/>
+      <sub><strong>Historical Landmark</strong> · Taj Mahal under construction</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img_c8cb9fa489e4d903-display.jpg" alt="Rainbow flags added to a World Cup stadium" height="190" /><br/>
+      <sub><strong>Sports / Local Edit</strong> · World Cup stadium pitch</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/img_0fe24cc6e96245b8-display.png" alt="Song Yuqi retail poster" height="190" /><br/>
+      <sub><strong>Poster / Local Edit</strong> · Retail poster alteration</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img_389d5651c4658339-display.jpg" alt="A hospital notice about AI diagnosis" height="190" /><br/>
+      <sub><strong>Everyday Misinfo</strong> · Hospital AI notice</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/img_ef07d6f200fb3139-display.webp" alt="A purported historical earthquake scene" height="190" /><br/>
+      <sub><strong>Disaster / Historical</strong> · Purported earthquake scene</sub>
+    </td>
+  </tr>
+</table>
 
-The overview includes all displayed methods; the main plot expands FPR 0–30%. **Upper-right is better** in both views.
+<p align="center">
+  <em>Interactive gallery &amp; drag-to-compare real-vs-edited sliders available on the <a href="https://yuzijian.github.io/WildAIGC-Bench/#gallery">Project Page &rarr;</a></em>
+</p>
 
-**Kimi-K3 has the highest displayed balanced accuracy (77.10%)**, with 57.33% AI recall and 3.13% FPR. **FakeVLM has the highest recall (66.50%)**, but also 49.53% FPR. Results use processed images at each model’s evaluated operating point; recall alone does not establish overall detection performance.
+---
 
-### A revealing test for today’s detectors
+## 📊 V3 Leaderboard Highlights
 
-![V3 processed recall compared with external benchmark mean recall](assets/recall_overview_v3.svg)
+**V3 Evaluation (`600 AI images + 638 real photographs`, processed view).** We report AI-image recall, real-image false-positive rate (FPR), and balanced accuracy together.
 
-WildAIGC scores use **V3 · 600 AI images**. External means equally weight the nine previously evaluated benchmarks. Only methods with available external results are shown; evaluation configurations may differ between runs.
+<p align="center">
+  <img src="assets/v3_detection_tradeoff.svg" alt="V3 recall versus FPR tradeoff" width="96%" />
+</p>
 
-[Explore V3 results →](https://yuzijian.github.io/WildAIGC-Bench/#evaluation) · [Full V3 table](docs/detailed-results.md) · [Cross-benchmark recall comparison](docs/cross-benchmark-v3.md)
+> **Key Takeaways:**
+> - **Balanced accuracy matters:** 🥇 **Gemini-3.8-Flash** leads overall with **79.22%** balanced accuracy (60.00% AI recall, 1.57% FPR), followed by 🥈 **Kimi-K3** (**77.10%**) and 🥉 **DeepSeek-V4.1-Flash** (**75.77%**), while **GLM-5.3-Flash** achieves the lowest FPR (**1.41%**). By contrast, **FakeVLM** reaches the highest recall (66.50%) only at a **49.53% FPR**.
+> - **Severe in-the-wild drop:** Every evaluated detector drops sharply relative to its 9-benchmark external mean (−21 to −71 percentage points).
+> - **Shared blind spots:** On **37%** of circulating AI images, at least three-quarters of evaluated detectors predict *real*.
 
-The cross-benchmark comparison uses **V3 processed recall** alongside existing external evaluations; recall drop is their difference in percentage points. The latest [arXiv v3 paper](https://arxiv.org/abs/2610.28087v3) evaluates **V3 (600 AI + 638 real images)**. Earlier **V1 results remain archived separately** in the [historical tables](docs/results-v1.md).
+| Rank | Method | Family | Balanced Acc &uarr; | AI Recall &uarr; | Real FPR &darr; | Raw Recall | Ext. 9-Bench Mean |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🥇 | **Gemini-3.8-Flash** | MLLM | **79.22%** | 60.00% | 1.57% | 63.67% | — |
+| 🥈 | **Kimi-K3** | MLLM | **77.10%** | 57.33% | 3.13% | 60.00% | — |
+| 🥉 | **DeepSeek-V4.1-Flash** | MLLM | **75.77%** | 57.33% | 5.80% | 60.17% | — |
+| 4 | **GLM-5.3-Flash** | MLLM | 72.54% | 46.50% | **1.41%** | 50.00% | 85.45% |
+| 5 | **MiniMax-M3** | MLLM | 72.44% | 61.50% | 16.61% | 61.50% | — |
+| 6 | **Qwen3.8-27B** | MLLM | 71.06% | 54.50% | 12.38% | 55.50% | 77.21% |
+| 7 | **GPT-5.6-sol** | MLLM | 69.39% | 40.50% | 1.72% | 46.33% | — |
+| 8 | **UniGenDet** | MLLM | 67.72% | 45.00% | 9.56% | 43.00% | 80.23% |
+| 9 | **Qwen3.6-35B-A3B** | MLLM | 67.64% | 37.17% | 1.88% | 39.17% | 69.18% |
+| 10 | **B-Free** | Classifier | 66.60% | 36.33% | 3.13% | 35.83% | 81.17% |
 
-## Dataset releases
+<p align="center">
+  <img src="assets/recall_overview_v3.svg" alt="V3 processed recall compared with external benchmark mean recall" width="96%" />
+</p>
 
-| Release | Images | Scope |
-|:---|---:|:---|
-| [**V3 · latest**](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench) | **1,238** | 600 AI images + 638 real photographs |
-| [V2 · frozen](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/a446d52c5f59e18e87266ca96c0ca48193a422ac) | 600 | AI-image cohort retained unchanged in V3 |
-| [V1 · frozen](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/0b043a1dd41e694749227af8610930cc86049747) | 407 | Original release used in earlier evaluations |
+> Explore all **24 evaluated models**, interactive scatter &amp; dumbbell plots, and the full 10-benchmark matrix on the [**Interactive Leaderboard**](https://yuzijian.github.io/WildAIGC-Bench/#evaluation) · [Full V3 Tables](docs/detailed-results.md) · [Cross-Benchmark Comparison](docs/cross-benchmark-v3.md) · [Archived V1 Results](docs/results-v1.md)
 
-The per-sample `version` field records first inclusion. For release history, see the dataset [change log](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/blob/main/CHANGELOG.md).
+---
 
-## Get started
+## ⚡ Quickstart
 
 ```python
 from datasets import load_dataset
 
 ds = load_dataset("yuzj1997yzj/WildAIGC-Bench", split="test")
-ai = ds.filter(lambda x: x["label"] == "aigc")  # 600
-real = ds.filter(lambda x: x["label"] == "real")  # 638
-image = ds[0]["processed_image"]
-print(ds[0]["sample_id"], ds[0]["label"])
+ai   = ds.filter(lambda x: x["label"] == "aigc")  # 600 circulating AI images
+real = ds.filter(lambda x: x["label"] == "real")  # 638 real-image controls
+
+sample = ds[0]
+print(sample["sample_id"], sample["label"])
+image = sample["processed_image"]  # or sample["raw_image"]
 ```
 
-- **Processed:** target-region crop where needed, with no resizing; otherwise identical to raw.
-- **Raw:** the acquired online file.
+### Dataset Releases
+
+| Release | Images | Scope | Revision |
+| :--- | :---: | :--- | :--- |
+| [**V3 · Latest**](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench) | **1,238** | 600 AI images + 638 real photographs (44 edit pairs) | `main` |
+| [V2 · Frozen](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/a446d52c5f59e18e87266ca96c0ca48193a422ac) | 600 | AI-image cohort retained unchanged in V3 | `a446d52` |
+| [V1 · Frozen](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/0b043a1dd41e694749227af8610930cc86049747) | 407 | Initial release used in earlier evaluations | `0b043a1` |
+
+- **Processed:** target-region crop where needed, with **no resizing**; otherwise identical to raw.
+- **Raw:** the acquired online circulating file.
 - **Real photographs:** processed reuses raw, with no additional transformation.
-- **Reference relationships:** 44 confirmed links distinguish editing originals from same-event photographs. [View examples →](https://yuzijian.github.io/WildAIGC-Bench/#reference-pairs)
-- **Metadata:** labels, event context, evidence summaries and source links.
+- **Scoring:** use [`scripts/score_predictions.py`](scripts/score_predictions.py) to score normalized predictions.
 
-To reproduce the historical V1 release, pass `revision="0b043a1dd41e694749227af8610930cc86049747"` to `load_dataset`. Use this fixed revision for the original evaluation files.
+---
 
-Report the dataset revision and image version used. See [data format and usage](docs/dataset.md) for the file layout and integrity checks.
+## 🔧 Construction Pipeline
 
-## From online circulation to a benchmark
+<p align="center">
+  <img src="assets/construction_pipeline.png?v=20261015" alt="Collection, evidence review, human annotation and image provenance" width="96%" />
+</p>
 
-![Collection, evidence review, human annotation and image provenance](assets/construction_pipeline.png?v=20261015)
+Source context supports manual audit; **evaluated detectors receive images alone**. General-purpose detector outputs were never used to select samples.
 
-Source context supports manual annotation; **evaluated detectors receive images alone**. General-purpose detector outputs were not used to select the AI-image cohort. This is a curated challenge set, not an estimate of the entire internet’s AI-image distribution.
+### Dataset Profile (V3 AI Cohort · 600 Images)
 
-## Dataset profile · V3 AI-image cohort (600 images)
+<p align="center">
+  <img src="assets/dataset_profile_v3_ai.svg" alt="Image short-edge resolution and recorded source website distribution" width="96%" />
+</p>
 
-![Image short-edge resolution and recorded source website distribution](assets/dataset_profile_v3_ai.svg)
+---
 
-These charts cover the 600 AI images only; real photographs are excluded. Resolution compares raw and processed versions by shorter-edge length. Source counts describe recorded report websites, not necessarily the original social platforms.
+## 📚 Documentation & Resources
 
-## Explore further
+| Resource | Description |
+| :--- | :--- |
+| [🌐 Interactive Project Page](https://yuzijian.github.io/WildAIGC-Bench/) | Visual gallery, Before/After edit slider, interactive charts &amp; sortable leaderboard |
+| [🤗 Hugging Face Dataset](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench) | Full images, labels, provenance metadata, and dataset viewer |
+| [📖 Dataset Guide](docs/dataset.md) | Construction protocol, raw/processed semantics, and metadata schema |
+| [🧪 Evaluation Guide](docs/evaluation.md) | Metrics, operating points, and evaluation scope |
+| [📋 Detailed V3 Results](docs/detailed-results.md) | Complete 23-model Recall, FPR, Balanced Acc, and Raw vs. Processed tables |
+| [🔀 Cross-Benchmark Comparison](docs/cross-benchmark-v3.md) | Per-benchmark recall matrix across 9 external benchmarks vs. WildAIGC V3 |
+| [⚙️ Metric Scorer](scripts/score_predictions.py) | Standalone script to evaluate your own model predictions |
 
-| Resource | What you will find |
-|:---|:---|
-| [Hugging Face dataset](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench) | Images, labels, context and dataset preview |
-| [Project page](https://yuzijian.github.io/WildAIGC-Bench/) | Interactive examples, figures and dataset statistics |
-| [Dataset guide](docs/dataset.md) | Construction overview, raw/processed semantics and metadata |
-| [Evaluation guide](docs/evaluation.md) | Metrics, sampling and comparison scope |
-| [V3 result tables](docs/detailed-results.md) | Recall, FPR, balanced accuracy and raw/processed comparison |
-| [Cross-benchmark comparison](docs/cross-benchmark-v3.md) | External recall, V3 recall and the difference |
-| [Metric scorer](scripts/score_predictions.py) | Score your own normalized predictions |
+---
 
-PE-336 and PE-518 are our trained baselines, combining PE-Core-Large (Perception Encoder) with a classification head. Their names indicate input resolution; see the [technical report](https://arxiv.org/abs/2610.28087) for further discussion.
+## 📝 Citation
 
-## Citation and feedback
-
-See our [technical report on arXiv](https://arxiv.org/abs/2610.28087). Please cite:
+If **WildAIGC-Bench** is useful to your research, please cite our technical report and specify the dataset version / revision used:
 
 ```bibtex
 @misc{yu2026wildaigcbench,
@@ -130,8 +205,8 @@ See our [technical report on arXiv](https://arxiv.org/abs/2610.28087). Please ci
 }
 ```
 
-Please also identify the dataset version and revision used in your evaluation.
+For rights concerns or sample corrections, please [open an issue](https://github.com/YuZijian/WildAIGC-Bench/issues) with the relevant `sample_id`.
 
-Read the dataset [LICENSE](https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/blob/main/LICENSE) for metadata licensing and third-party image rights. For corrections or rights concerns, [open an issue](https://github.com/YuZijian/WildAIGC-Bench/issues) with the relevant sample ID.
-
-**If WildAIGC-Bench is useful to your research, consider starring this repository to follow the project.**
+<p align="center">
+  <strong>⭐ If WildAIGC-Bench helps your research, consider starring this repository!</strong>
+</p>

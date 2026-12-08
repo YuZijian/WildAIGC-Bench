@@ -181,6 +181,14 @@
       "balanced_accuracy": 72.44
     },
     {
+      "method": "Gemini-3.8-Flash",
+      "family": "mllm",
+      "raw_recall": 63.67,
+      "processed_recall": 60.0,
+      "fpr": 1.57,
+      "balanced_accuracy": 79.22
+    },
+    {
       "method": "GPT-5.6-sol",
       "family": "mllm",
       "raw_recall": 46.33,

@@ -1,14 +1,737 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WildAIGC-Bench — Can AI Image Detectors Handle the Wild?</title>
+  <meta name="description" content="WildAIGC-Bench: An event-driven, human-verified benchmark of 600 circulating AI-generated/edited images and 638 real photographs from real news events and online claims." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261208-2" />
+  <script defer src="app.js?v=20261208-2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>WildAIGC-Bench — AI imagery in real circulation</title><meta content="A hard benchmark of photographic-looking AI images from real news events and online claims." name="description"/><link href="style.css" rel="stylesheet"/><script defer="" src="app.js?v=20261104-r3"></script><link href="assets/logo.svg" rel="icon" type="image/svg+xml"/></head><body>
-<a class="skip-link" href="#dataset">Skip to content</a><header class="nav"><a class="brand" href="#top"><span class="mark"><img alt="" height="32" src="assets/logo.svg" width="32"/></span>WildAIGC<span class="brand-light">-Bench</span></a><nav><a href="#dataset">Explore</a><a href="#evaluation">Results</a><a href="#construction">Construction</a><a class="nav-github" href="https://github.com/YuZijian/WildAIGC-Bench">GitHub ↗</a></nav></header>
-<main id="top"><section class="hero"><div class="hero-inner"><div class="hero-text"><div class="eyebrow"><i></i> IN THE WILD. BEYOND THE LAB.</div><h1>Real stories.<br/><em>Fabricated images.</em><br/>A harder test.</h1><p class="hero-description">Photographic-looking AI images tied to real news events and online claims. Collected after actual web and social-media circulation.</p><div class="actions"><a class="button outline" href="https://arxiv.org/abs/2610.28087" rel="noopener" target="_blank">Paper <span>↗</span></a><a class="button primary" href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench">Dataset <span>↗</span></a><a class="button outline" href="https://github.com/YuZijian/WildAIGC-Bench">GitHub <span>↗</span></a></div><div class="hero-meta"><span>V3.0</span><span>600 AI images + 638 real photographs</span><span>Real-image controls now available</span></div></div><div class="hero-visual"><button aria-label="Enlarge AI image: Ronaldo wedding group photograph" class="hero-shot shot-0" data-open="img_caf321e5a730c7a7"><img alt="Ronaldo wedding group photograph" src="./assets/img_caf321e5a730c7a7-display.jpg"/><span>Celebrity event</span></button><button aria-label="Enlarge AI image: A viral sunburn competition" class="hero-shot shot-1" data-open="img_3d0c60912ad0e595"><img alt="A viral sunburn competition" src="./assets/img_3d0c60912ad0e595-display.jpg"/><span>Viral event</span></button><button aria-label="Enlarge AI image: A vintage exterior baby car seat" class="hero-shot shot-2" data-open="img_0f8bef1e5ba4dda3"><img alt="A vintage exterior baby car seat" src="./assets/img_0f8bef1e5ba4dda3-display.jpg"/><span>Everyday / historical claim</span></button><div class="image-caption"><span class="tiny-dot"></span> FROM THE COLLECTION <b>AI-generated / edited</b></div><div class="frame-corner corner-a"></div><div class="frame-corner corner-b"></div></div></div><a class="scroll-cue" href="#dataset">EXPLORE THE CHALLENGE <span>↓</span></a></section>
-<section class="principles wrap" id="overview"><article><small>01 / BROAD COVERAGE</small><h3>Across sources.<br/>Across events.</h3><p>News websites, fact-checking sources and social media. Public figures, social affairs, disasters and everyday scenes—collected with the image conditions encountered in real online circulation.</p></article><article><small>02 / TIMELY UPDATES</small><h3>New images circulate.<br/>Collection continues.</h3><p>Ongoing discovery, screening and preliminary annotation track newly circulating images. Human-reviewed additions enter future releases; published evaluation sets remain fixed.</p></article><article><small>03 / HUMAN-VERIFIED LABELS</small><h3>Every image reviewed.<br/>Every label supported.</h3><p>Each included image is manually checked against image-specific AI evidence, including creator disclosures, platform watermarks or fact-checking findings.</p></article></section>
-<section class="section wrap" id="dataset"><div class="section-top"><span>01 — THE IMAGES</span><span>REAL ONLINE CIRCULATION</span></div><div class="heading"><h2>Looks familiar.<br/><em>Look again.</em></h2><p>Explore selected AI-generated and edited images. Source context supports human verification; detectors receive the image alone.</p></div><div class="case-explorer"><div class="case-main"><div class="case-image"><button aria-label="Enlarge selected image" data-open="img_07a35ec18eeda070" id="featuredOpen"><img alt="A viral service-dog story" id="featuredImage" src="./assets/img_07a35ec18eeda070-display.jpg"/><span class="enlarge">↗ Enlarge image</span></button><span class="image-label">AI-GENERATED / EDITED</span></div><div class="case-info"><div><small id="caseTopic">Animal story</small><h3 id="caseTitle">A viral service-dog story</h3></div><a href="https://www.snopes.com/fact-check/k9-valor-medal-honor-story/" id="caseSource" rel="noopener" target="_blank">Source &amp; context ↗</a></div></div><div aria-label="Choose an example" class="case-list"><button aria-pressed="true" class="case-tab" data-case="0"><img alt="" src="./assets/img_07a35ec18eeda070-display.jpg"/><span><small>01 / Animal story</small>A viral service-dog story</span><b>↗</b></button><button aria-pressed="false" class="case-tab" data-case="1"><img alt="" src="./assets/img_9cf679023f3f7bd8-display.jpg"/><span><small>02 / Historical landmark</small>The Taj Mahal under construction</span><b>↗</b></button><button aria-pressed="false" class="case-tab" data-case="2"><img alt="" src="./assets/img_c8cb9fa489e4d903-display.jpg"/><span><small>03 / Sports / edited scene</small>Rainbow flags added to a World Cup stadium</span><b>↗</b></button><button aria-pressed="false" class="case-tab" data-case="3"><img alt="" src="./assets/img_0fe24cc6e96245b8-display.png"/><span><small>04 / Poster / local edit</small>Song Yuqi retail poster</span><b>↗</b></button><button aria-pressed="false" class="case-tab" data-case="4"><img alt="" src="./assets/img_389d5651c4658339-display.jpg"/><span><small>05 / Everyday misinformation</small>A hospital notice about AI diagnosis</span><b>↗</b></button><button aria-pressed="false" class="case-tab" data-case="5"><img alt="" src="./assets/img_ef07d6f200fb3139-display.webp"/><span><small>06 / Disaster / historical claim</small>A purported historical earthquake scene</span><b>↗</b></button></div></div><p class="fine">Illustrative processed examples; not selected to represent images missed by every detector. Click an image to inspect it at full size.</p></section>
-<section class="section wrap" id="reference-pairs"><div class="section-top"><span>V3 — REAL-IMAGE CONTROLS</span><span>638 REAL PHOTOGRAPHS</span></div><div class="heading"><h2>Real photographs<br/><em>behind AI edits.</em></h2><p>V3 adds source-supported, human-reviewed real photographs for false-positive evaluation. A subset provides confirmed references for AI edits; these examples show direct editing originals.</p></div><article style="margin-top:28px"><h3>Scooters removed from a fire-safety photograph</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px"><div><small>Real photograph</small><a href="assets/v3_img_7c2a995eaa2cc312.jpg" rel="noopener" target="_blank"><img alt="Real photograph: Scooters removed from a fire-safety photograph" loading="lazy" src="assets/v3_img_7c2a995eaa2cc312.jpg" style="width:100%;height:260px;object-fit:contain;background:#f1f4f8;border-radius:12px"/></a></div><div><small>AI-edited image</small><a href="assets/v3_img_76fc6fb18853de4c.jpg" rel="noopener" target="_blank"><img alt="AI-edited image: Scooters removed from a fire-safety photograph" loading="lazy" src="assets/v3_img_76fc6fb18853de4c.jpg" style="width:100%;height:260px;object-fit:contain;background:#f1f4f8;border-radius:12px"/></a></div></div><p class="fine"><a href="https://m.dzplus.dzng.com/share/general/0/NEWS3607206EXIOSQGIKWEKV" rel="noopener" target="_blank">Source &amp; context ↗</a> · Click either image to enlarge.</p></article><article style="margin-top:28px"><h3>A police photograph altered with performer costumes</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px"><div><small>Real photograph</small><a href="assets/v3_img_4c0cb698e6107641.jpg" rel="noopener" target="_blank"><img alt="Real photograph: A police photograph altered with performer costumes" loading="lazy" src="assets/v3_img_4c0cb698e6107641.jpg" style="width:100%;height:260px;object-fit:contain;background:#f1f4f8;border-radius:12px"/></a></div><div><small>AI-edited image</small><a href="assets/v3_img_afb899e0f96e98f6.png" rel="noopener" target="_blank"><img alt="AI-edited image: A police photograph altered with performer costumes" loading="lazy" src="assets/v3_img_afb899e0f96e98f6.png" style="width:100%;height:260px;object-fit:contain;background:#f1f4f8;border-radius:12px"/></a></div></div><p class="fine"><a href="https://mothership.sg/2026/05/thai-police-dance-troupe/index.html" rel="noopener" target="_blank">Source &amp; context ↗</a> · Click either image to enlarge.</p></article><p class="fine">The full real and AI cohorts are not completely source- or event-matched. Real labels reflect photographic provenance and human review, not a guarantee of a fully known editing history.</p></section><section class="results-section" id="evaluation"><div class="wrap"><div class="section-top"><span>02 — THE CHALLENGE</span><span>V3 · 600 AI + 638 REAL IMAGES</span></div><div class="heading"><h2>Detect the fake.<br/><em>Trust the real.</em></h2><p>Evaluate AI-image detection alongside false alarms on real photographs. Balanced accuracy brings both sides into view.</p></div><div class="v3-insight"><strong>Recall tells only half the story.</strong><p>The highest AI recall is 66.50%, accompanied by a 49.53% false-positive rate. The highest displayed balanced accuracy is 77.10%, combining 57.33% recall with 3.13% false positives.</p></div><figure class="v3-plot"><img alt="All-model recall and FPR overview alongside an expanded FPR 0–30 percent view with direct model labels" src="assets/v3_detection_tradeoff.svg?v=20261125"/><figcaption>The full-range overview retains all models; the main plot expands FPR 0–30% for readability. Upper-right is better in both views.</figcaption></figure><div class="chart-card"><div class="chart-toolbar"><div aria-label="Filter detector family" class="segmented"><button aria-pressed="true" class="active" data-filter="all">All methods</button><button aria-pressed="false" data-filter="classifier">Classification</button><button aria-pressed="false" data-filter="mllm">Multimodal</button></div><label>Sort by <select id="chartSort"><option value="original">Method family</option><option value="recall">Processed recall</option><option value="drop">Recall drop</option></select></label></div><div class="chart-legend"><span><i class="dot wild"></i>WildAIGC · processed</span><span><i class="dot external"></i>External benchmark mean</span><span class="legend-unit">AI-image recall (%)</span></div><div aria-label="Detector recall comparison" id="interactiveChart"></div><noscript><img alt="Recall comparison" src="assets/recall_overview.svg"/></noscript><p class="fine">External mean: nine benchmarks, equally weighted. Different test distributions; the gap does not isolate the effect of propagation degradation.</p></div><div aria-label="Evaluation views" class="table-tabs" role="tablist"><button aria-controls="v3Panel" aria-selected="true" data-panel="v3Panel" id="v3Tab" role="tab">WildAIGC-Bench <span>V3 · current results</span></button><button aria-controls="crossPanel" aria-selected="false" data-panel="crossPanel" id="crossTab" role="tab">Per-benchmark details <span>Recall · WildAIGC V3</span></button></div><div aria-labelledby="v3Tab" id="v3Panel" role="tabpanel"><h3>V3 results · processed images</h3><p class="fine">Recall, FPR and balanced accuracy are percentages. External mean averages nine benchmark recalls; drop = external mean − V3 recall (percentage points). — indicates no corresponding external evaluation. Bold highlights the best V3 value; external results retain their original evaluation configurations.</p><div class="table-scroll" tabindex="0"><table id="v3ResultsTable"><thead><tr><th>Method</th><th>AI Recall ↑</th><th>Real-image FPR ↓</th><th>Balanced Acc ↑</th><th>External Mean Recall ↑</th><th>Recall Drop (pp)</th></tr></thead><tbody><tr class="method-group-row"><th colspan="6">Classification models</th></tr><tr><th scope="row">DRCT</th><td>29.67</td><td>14.11</td><td>57.78</td><td>50.86</td><td class="drop-emphasis">21.19</td></tr><tr><th scope="row">DDA</th><td>37.67</td><td>8.46</td><td>64.60</td><td>81.66</td><td class="drop-emphasis">43.99</td></tr><tr><th scope="row">AIDE</th><td>21.33</td><td>12.38</td><td>54.48</td><td>52.97</td><td class="drop-emphasis">31.64</td></tr><tr><th scope="row">B-Free</th><td>36.33</td><td>3.13</td><td>66.60</td><td>81.17</td><td class="drop-emphasis">44.84</td></tr><tr><th scope="row">Effort</th><td>28.00</td><td>20.69</td><td>53.66</td><td>59.35</td><td class="drop-emphasis">31.35</td></tr><tr><th scope="row">PGC</th><td>15.50</td><td>14.58</td><td>50.46</td><td>64.35</td><td class="drop-emphasis">48.85</td></tr><tr><th scope="row">OmniAID</th><td>30.83</td><td>5.80</td><td>62.52</td><td>87.08</td><td class="drop-emphasis">56.25</td></tr><tr><th scope="row">CO-SPY</th><td>33.50</td><td>26.49</td><td>53.51</td><td>65.56</td><td class="drop-emphasis">32.06</td></tr><tr><th scope="row">PE-336</th><td>20.50</td><td>8.62</td><td>55.94</td><td>90.49</td><td class="drop-emphasis">69.99</td></tr><tr><th scope="row">PE-518</th><td>22.83</td><td>1.72</td><td>60.55</td><td>93.51</td><td class="drop-emphasis">70.68</td></tr><tr class="method-group-row"><th colspan="6">Multimodal large language models</th></tr><tr><th scope="row">FakeVLM</th><td>66.50</td><td>49.53</td><td>58.49</td><td>90.63</td><td class="drop-emphasis">24.13</td></tr><tr><th scope="row">Veritas++</th><td>35.33</td><td>3.13</td><td>66.10</td><td>82.86</td><td class="drop-emphasis">47.53</td></tr><tr><th scope="row">BusterX++</th><td>24.67</td><td>14.11</td><td>55.28</td><td>73.76</td><td class="drop-emphasis">49.09</td></tr><tr><th scope="row">DeepVRM</th><td>30.17</td><td>18.65</td><td>55.76</td><td>83.81</td><td class="drop-emphasis">53.64</td></tr><tr><th scope="row">FakeShield</th><td>30.33</td><td>11.76</td><td>59.29</td><td>69.15</td><td class="drop-emphasis">38.82</td></tr><tr><th scope="row">UniGenDet</th><td>45.00</td><td>9.56</td><td>67.72</td><td>80.23</td><td class="drop-emphasis">35.23</td></tr><tr><th scope="row">Qwen3.6-35B-A3B</th><td>37.17</td><td>1.88</td><td>67.64</td><td>69.18</td><td class="drop-emphasis">32.01</td></tr><tr><th scope="row">Qwen3.8-27B</th><td>54.50</td><td>12.38</td><td>71.06</td><td>77.21</td><td class="drop-emphasis">22.71</td></tr><tr><th scope="row">GLM-5.3-Flash</th><td>46.50</td><td>1.41</td><td>72.54</td><td>85.45</td><td class="drop-emphasis">38.95</td></tr><tr><th scope="row">Kimi-K3</th><td>57.33</td><td>3.13</td><td>77.10</td><td>—</td><td class="drop-emphasis">—</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash</th><td>57.33</td><td>5.80</td><td>75.77</td><td>—</td><td class="drop-emphasis">—</td></tr><tr><th scope="row">MiniMax-M3</th><td>61.50</td><td>16.61</td><td>72.44</td><td>—</td><td class="drop-emphasis">—</td></tr><tr><th scope="row">GPT-5.6-sol</th><td>40.50</td><td>1.72</td><td>69.39</td><td>—</td><td class="drop-emphasis">—</td></tr></tbody></table></div><details class="v3-crops"><summary>Raw versus processed recall</summary><p class="fine">Real photographs are identical across versions; their FPR is unchanged. Δ = processed − raw, in percentage points.</p><div class="table-scroll" tabindex="0"><table><thead><tr><th>Method</th><th>Raw Recall ↑</th><th>Processed Recall ↑</th><th>Δ (pp)</th></tr></thead><tbody><tr class="method-group-row"><th colspan="4">Classification models</th></tr><tr><th scope="row">DRCT</th><td>29.83</td><td>29.67</td><td>-0.16</td></tr><tr><th scope="row">DDA</th><td>37.33</td><td>37.67</td><td>+0.34</td></tr><tr><th scope="row">AIDE</th><td>16.50</td><td>21.33</td><td>+4.83</td></tr><tr><th scope="row">B-Free</th><td>35.83</td><td>36.33</td><td>+0.50</td></tr><tr><th scope="row">Effort</th><td>27.33</td><td>28.00</td><td>+0.67</td></tr><tr><th scope="row">PGC</th><td>15.67</td><td>15.50</td><td>-0.17</td></tr><tr><th scope="row">OmniAID</th><td>30.00</td><td>30.83</td><td>+0.83</td></tr><tr><th scope="row">CO-SPY</th><td>31.50</td><td>33.50</td><td>+2.00</td></tr><tr><th scope="row">PE-336</th><td>19.67</td><td>20.50</td><td>+0.83</td></tr><tr><th scope="row">PE-518</th><td>22.00</td><td>22.83</td><td>+0.83</td></tr><tr class="method-group-row"><th colspan="4">Multimodal large language models</th></tr><tr><th scope="row">FakeVLM</th><td>64.50</td><td>66.50</td><td>+2.00</td></tr><tr><th scope="row">Veritas++</th><td>33.67</td><td>35.33</td><td>+1.66</td></tr><tr><th scope="row">BusterX++</th><td>23.83</td><td>24.67</td><td>+0.84</td></tr><tr><th scope="row">DeepVRM</th><td>30.17</td><td>30.17</td><td>+0.00</td></tr><tr><th scope="row">FakeShield</th><td>31.00</td><td>30.33</td><td>-0.67</td></tr><tr><th scope="row">UniGenDet</th><td>43.00</td><td>45.00</td><td>+2.00</td></tr><tr><th scope="row">Qwen3.6-35B-A3B</th><td>39.17</td><td>37.17</td><td>-2.00</td></tr><tr><th scope="row">Qwen3.8-27B</th><td>55.50</td><td>54.50</td><td>-1.00</td></tr><tr><th scope="row">GLM-5.3-Flash</th><td>50.00</td><td>46.50</td><td>-3.50</td></tr><tr><th scope="row">Kimi-K3</th><td>60.00</td><td>57.33</td><td>-2.67</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash</th><td>60.17</td><td>57.33</td><td>-2.84</td></tr><tr><th scope="row">MiniMax-M3</th><td>61.50</td><td>61.50</td><td>+0.00</td></tr><tr><th scope="row">GPT-5.6-sol</th><td>46.33</td><td>40.50</td><td>-5.83</td></tr></tbody></table></div></details><p class="fine">Images alone are provided to detectors. These are results on the curated V3 cohorts, not population-wide performance estimates. <a href="docs/detailed-results.md">Full result table ↗</a></p></div><div aria-labelledby="crossTab" hidden="" id="crossPanel" role="tabpanel"><p class="fine">AI-image recall (%) throughout this view—not balanced accuracy. WildAIGC uses V3 processed images (600 AI images); external columns retain their existing benchmark evaluations. External mean equally weights the nine benchmarks. Differences may reflect both dataset and evaluation configuration changes.</p><div class="table-scroll" tabindex="0"><table id="crossTable"><thead><tr class="benchmark-groups"><th class="method-heading" rowspan="2" scope="col">Method</th><th class="benchmark-group" colspan="3" scope="colgroup">Standard benchmarks</th><th class="benchmark-group group-start" colspan="6" scope="colgroup">In-the-Wild benchmarks</th><th class="benchmark-group group-start own-benchmark" colspan="1" scope="colgroup">WildAIGC<br/><span>In-the-Wild · ours</span></th><th class="macro-column" rowspan="2" scope="col">Common-set mean<br/><span>9 benchmarks ↑</span></th></tr><tr><th scope="col">EvalGen</th><th scope="col">synthbuster</th><th scope="col">UnivFD</th><th class="group-start" scope="col">AIGIBench</th><th scope="col">Chameleon</th><th scope="col">SynthWildx</th><th scope="col">WildRF</th><th scope="col">RRDataset</th><th scope="col">ITW-SM</th><th class="group-start own-benchmark" scope="col">WildAIGC V3 · processed</th></tr></thead><tbody><tr class="method-group-row"><th colspan="12">Classification models</th></tr><tr><th scope="row">DRCT</th><td>50.93</td><td>55.93</td><td>21.96</td><td>56.50</td><td>58.18</td><td>59.75</td><td>58.38</td><td>36.27</td><td>59.82</td><td>29.67</td><td>50.86</td></tr><tr><th scope="row">DDA</th><td>96.85</td><td>97.57</td><td>83.59</td><td>74.45</td><td>70.78</td><td>92.91</td><td>87.24</td><td>47.00</td><td>84.54</td><td>37.67</td><td>81.66</td></tr><tr><th scope="row">AIDE</th><td>56.26</td><td>65.27</td><td>81.01</td><td>70.90</td><td>33.98</td><td>48.74</td><td>55.14</td><td>22.38</td><td>43.08</td><td>21.33</td><td>52.97</td></tr><tr><th scope="row">B-Free</th><td>91.28</td><td>94.23</td><td>82.66</td><td>71.89</td><td>62.01</td><td>98.52</td><td>93.19</td><td>47.86</td><td>88.86</td><td>36.33</td><td>81.17</td></tr><tr><th scope="row">Effort</th><td>54.38</td><td>97.03</td><td>91.20</td><td>83.26</td><td>51.91</td><td>34.71</td><td>69.30</td><td>15.10</td><td>37.26</td><td>28.00</td><td>59.35</td></tr><tr><th scope="row">PGC</th><td>57.19</td><td>81.07</td><td>91.99</td><td>81.00</td><td>16.03</td><td>71.05</td><td>88.43</td><td>27.45</td><td>64.92</td><td>15.50</td><td>64.35</td></tr><tr><th scope="row">OmniAID</th><td>97.21</td><td>83.43</td><td>80.77</td><td>71.15</td><td>90.86</td><td>93.80</td><td>98.59</td><td>72.87</td><td>95.04</td><td>30.83</td><td>87.08</td></tr><tr><th scope="row">CO-SPY</th><td>92.68</td><td>75.53</td><td>42.44</td><td>61.62</td><td>52.19</td><td>73.78</td><td>75.68</td><td>64.33</td><td>51.82</td><td>33.50</td><td>65.56</td></tr><tr><th scope="row">PE-336</th><td>99.96</td><td>96.53</td><td>99.45</td><td>97.00</td><td>76.06</td><td>90.62</td><td>96.54</td><td>77.97</td><td>80.28</td><td>20.50</td><td>90.49</td></tr><tr><th scope="row">PE-518</th><td>99.97</td><td>99.73</td><td>99.42</td><td>96.09</td><td>82.16</td><td>94.68</td><td>98.81</td><td>82.29</td><td>88.40</td><td>22.83</td><td>93.51</td></tr><tr class="method-group-row"><th colspan="12">Multimodal large language models</th></tr><tr><th scope="row">FakeVLM</th><td>99.00</td><td>95.87</td><td>92.70</td><td>94.09</td><td>99.53</td><td>94.90</td><td>92.76</td><td>58.70</td><td>88.10</td><td>66.50</td><td>90.63</td></tr><tr><th scope="row">Veritas++</th><td>98.90</td><td>83.00</td><td>44.30</td><td>69.77</td><td>93.24</td><td>93.21</td><td>97.41</td><td>70.50</td><td>95.40</td><td>35.33</td><td>82.86</td></tr><tr><th scope="row">BusterX++</th><td>77.80</td><td>67.27</td><td>61.80</td><td>63.16</td><td>66.67</td><td>90.62</td><td>93.30</td><td>56.30</td><td>86.96</td><td>24.67</td><td>73.76</td></tr><tr><th scope="row">DeepVRM</th><td>96.55</td><td>97.20</td><td>88.00</td><td>84.28</td><td>83.22</td><td>75.48</td><td>92.76</td><td>58.40</td><td>78.44</td><td>30.17</td><td>83.81</td></tr><tr><th scope="row">FakeShield</th><td>96.10</td><td>98.90</td><td>64.20</td><td>89.69</td><td>19.35</td><td>48.23</td><td>65.41</td><td>88.60</td><td>51.86</td><td>30.33</td><td>69.15</td></tr><tr><th scope="row">UniGenDet</th><td>70.60</td><td>67.17</td><td>66.30</td><td>88.49</td><td>95.80</td><td>86.26</td><td>88.32</td><td>69.80</td><td>89.30</td><td>45.00</td><td>80.23</td></tr><tr><th scope="row">Qwen3.6-35B-A3B</th><td>87.75</td><td>51.57</td><td>53.30</td><td>46.05</td><td>57.69</td><td>86.56</td><td>91.57</td><td>55.10</td><td>93.06</td><td>37.17</td><td>69.18</td></tr><tr><th scope="row">Qwen3.8-27B</th><td>87.95</td><td>64.60</td><td>71.10</td><td>73.97</td><td>69.35</td><td>86.78</td><td>86.05</td><td>66.90</td><td>88.20</td><td>54.50</td><td>77.21</td></tr><tr><th scope="row">GLM-5.3-Flash</th><td>98.75</td><td>82.33</td><td>72.50</td><td>70.07</td><td>89.98</td><td>92.84</td><td>95.89</td><td>73.00</td><td>93.70</td><td>46.50</td><td>85.45</td></tr></tbody></table></div><p class="fine">Common mean: EvalGen, synthbuster, UnivFD, AIGIBench, Chameleon, SynthWildx, WildRF, RRDataset and ITW-SM. † Fixed subsets on large dimensions; full evaluation on smaller dimensions.</p></div></div></section>
-<section class="section wrap" id="construction"><div class="section-top"><span>03 — BEHIND THE BENCHMARK</span><span>FROM DISCOVERY TO REVIEW</span></div><div class="heading"><h2>From circulation<br/><em>to a curated test.</em></h2><p>Trace the event. Link the evidence. Review the image. General-purpose detector outputs are not used for sample selection.</p></div><button aria-label="Enlarge construction workflow" class="figure-open" data-figure="assets/construction_pipeline.png" data-title="Collection and annotation workflow"><img alt="Collection and annotation workflow with provenance example" loading="lazy" src="assets/construction_pipeline.png"/><span>View figure ↗</span></button><a class="text-link" href="https://github.com/YuZijian/WildAIGC-Bench/blob/main/docs/dataset.md">Read the construction protocol ↗</a></section>
-<section class="profile-section" id="statistics"><div class="wrap"><div class="section-top"><span>04 — DATA PROFILE</span><span>600 AI IMAGES / V3</span></div><div class="heading"><h2>The collection,<br/><em>in perspective.</em></h2><p>A curated challenge set, not a representative sample of the entire internet. Recorded sources and image dimensions make its scope visible.</p></div><button aria-label="Enlarge dataset profile" class="figure-open" data-figure="assets/dataset_profile_v3_ai.svg?v=20261104-style2" data-title="Dataset profile"><img alt="Resolution and recorded source distributions for the 600 AI images only" loading="lazy" src="assets/dataset_profile_v3_ai.svg?v=20261104-style2"/><span>View figure ↗</span></button><p class="fine">AI-image cohort only (600 images). Resolution compares raw and processed images by shorter-edge length; real photographs are excluded. Source counts describe recorded report websites, not necessarily original social platforms.</p></div></section>
-<section class="resource-section citation-section" id="resources"><div class="wrap"><div class="citation-heading"><div><h2>Citation</h2><p>The arXiv v3 paper reports evaluation on V3 (600 AI images and 638 real photographs). Please cite our paper if you use WildAIGC-Bench.</p></div><div class="resource-links"><a href="https://arxiv.org/abs/2610.28087">Paper ↗</a><a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench">Dataset ↗</a><a href="https://github.com/YuZijian/WildAIGC-Bench">GitHub ↗</a></div></div><div class="citation-box"><div class="citation-toolbar"><span>BIBTEX</span><button id="copyCitation" type="button">Copy</button></div><pre><code id="citationText">@misc{yu2026wildaigcbench,
+  <!-- Fixed Left Editorial Rail (Desktop) -->
+  <aside class="side-rail" aria-label="Section navigation">
+    <nav class="rail-nav">
+      <a class="rail-item active" href="#top" data-section="top" data-accent="hero">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7h-4v7H9v-7H5l7-7z"/></svg>
+        <span>Top</span>
+      </a>
+      <a class="rail-item" href="#overview" data-section="overview" data-accent="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>
+        <span>Overview</span>
+      </a>
+      <a class="rail-item" href="#gallery" data-section="gallery" data-accent="gallery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v9.5l3.5-3.5 3 3 2.5-2.5L18 14.5V5H6z"/></svg>
+        <span>Gallery</span>
+      </a>
+      <a class="rail-item" href="#controls" data-section="controls" data-accent="controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v18h-2V3zM4 6h5v12H4V6zm11 0h5v12h-5V6z"/></svg>
+        <span>Real vs AI</span>
+      </a>
+      <a class="rail-item" href="#evaluation" data-section="evaluation" data-accent="evaluation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4v-2zm2-4h3v4H6v-4zm5-6h3v10h-3V9zm5-4h3v14h-3V5z"/></svg>
+        <span>Results</span>
+      </a>
+      <a class="rail-item" href="#construction" data-section="construction" data-accent="construction">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6v6H3V6zm12 0h6v6h-6V6zM9 12h6v6H9v-6zm0-3h6v2H9V9z"/></svg>
+        <span>Pipeline</span>
+      </a>
+      <a class="rail-item" href="#profile" data-section="profile" data-accent="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-8V2h-2zm2 0v8h8a10 10 0 0 0-8-8z"/></svg>
+        <span>Profile</span>
+      </a>
+      <a class="rail-item" href="#citation" data-section="citation" data-accent="citation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>
+        <span>Citation</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Compact Mobile Top Bar (Shown < 1140px) -->
+  <header class="mobile-bar">
+    <a class="mobile-brand" href="#top">
+      <img src="assets/logo.svg" alt="" width="24" height="24" />
+      <span>WildAIGC<em>-Bench</em></span>
+    </a>
+    <nav class="mobile-links" aria-label="Quick links">
+      <a href="#gallery">Gallery</a>
+      <a href="#controls">Real vs AI</a>
+      <a href="#evaluation">Results</a>
+      <a href="#construction">Pipeline</a>
+      <a href="#citation">Cite</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- ==================== HERO ==================== -->
+    <section class="band band-hero" id="top">
+      <!-- Subtle ambient drifting photo backdrop (GPU composited, pausable) -->
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-track">
+          <img src="assets/thumbs/img_caf321e5a730c7a7-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_3d0c60912ad0e595-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_07a35ec18eeda070-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_c8cb9fa489e4d903-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_9cf679023f3f7bd8-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_0f8bef1e5ba4dda3-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_389d5651c4658339-display.webp" alt="" loading="eager" decoding="async" />
+          <img src="assets/thumbs/img_ef07d6f200fb3139-display.webp" alt="" loading="eager" decoding="async" />
+          <!-- Duplicate set for seamless loop -->
+          <img src="assets/thumbs/img_caf321e5a730c7a7-display.webp" alt="" loading="lazy" decoding="async" />
+          <img src="assets/thumbs/img_3d0c60912ad0e595-display.webp" alt="" loading="lazy" decoding="async" />
+          <img src="assets/thumbs/img_07a35ec18eeda070-display.webp" alt="" loading="lazy" decoding="async" />
+          <img src="assets/thumbs/img_c8cb9fa489e4d903-display.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="ambient-scrim"></div>
+      </div>
+
+      <button class="ambient-toggle" id="ambientToggle" type="button" aria-label="Pause background motion" title="Pause / Resume background motion">
+        <span class="pause-bars" aria-hidden="true">II</span>
+      </button>
+
+      <div class="container hero-content">
+        <div class="hero-badge-row">
+          <span class="release-pill"><i class="pulse-dot"></i> Release V3.0 · 1,238 Verified Images</span>
+          <span class="venue-pill">arXiv:2610.28087</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="brand-lockup">
+            <img class="brand-emblem" src="assets/logo.svg" alt="" width="44" height="44" />
+            <span class="brand-gradient">WildAIGC-Bench</span>
+          </span>
+          <span class="hero-subtitle">Can AI Image Detectors <em>Handle the Wild?</em></span>
+        </h1>
+
+        <div class="authors-block">
+          <p class="authors-list">
+            <span>Zijian Yu<sup>1</sup></span>,
+            <span>Hangwei Zhang<sup>1</sup></span>,
+            <span>Shunxing Chen<sup>1</sup></span>,
+            <span>Jun Lan<sup>1,&dagger;</sup></span>,
+            <span>Huijia Zhu<sup>1</sup></span>,
+            <span>Weiqiang Wang<sup>1</sup></span>,
+            <span>Jianfu Zhang<sup>2</sup></span>
+          </p>
+          <p class="affiliations-list">
+            <span><sup>1</sup> Ant Group</span>
+            <span class="sep">&middot;</span>
+            <span><sup>2</sup> Shanghai Jiao Tong University</span>
+            <span class="sep">&middot;</span>
+            <span><sup>&dagger;</sup> Corresponding Author</span>
+          </p>
+        </div>
+
+        <p class="hero-lead">
+          An event-driven, human-verified benchmark of photographic-looking AI images and real-image controls collected from actual news stories, fact-checking investigations, and social-media circulation.
+        </p>
+
+        <div class="cta-row">
+          <a class="cta-btn cta-primary" href="https://arxiv.org/abs/2610.28087" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.5H8V12zm0 4h8v1.5H8V16z"/></svg>
+            <span>arXiv Paper</span>
+          </a>
+          <a class="cta-btn cta-dark" href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-3 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-3 6.5c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z"/></svg>
+            <span>HF Dataset (V3)</span>
+          </a>
+          <a class="cta-btn cta-dark" href="https://github.com/YuZijian/WildAIGC-Bench" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="cta-btn cta-outline" href="#evaluation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4v-2zm2-5h3v4H6v-4zm5-5h3v9h-3V9zm5-4h3v13h-3V5z"/></svg>
+            <span>Leaderboard</span>
+          </a>
+        </div>
+
+        <!-- Key Numbers Strip -->
+        <div class="stat-strip">
+          <div class="stat-card">
+            <span class="stat-value">600</span>
+            <span class="stat-label">Circulating AI Images</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">638</span>
+            <span class="stat-label">Real-Image Controls</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">24</span>
+            <span class="stat-label">Evaluated Detectors</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">44</span>
+            <span class="stat-label">Confirmed Edit Pairs</span>
+          </div>
+          <div class="stat-card accent-stat">
+            <span class="stat-value">79.2%</span>
+            <span class="stat-label">Best Balanced Acc</span>
+          </div>
+        </div>
+
+        <!-- Curated Editorial Teaser Mosaic -->
+        <div class="hero-mosaic" aria-label="Featured circulating AI images">
+          <button class="mosaic-card mosaic-tall" type="button" data-open="img_caf321e5a730c7a7">
+            <img src="assets/thumbs/img_caf321e5a730c7a7-display.webp" alt="Ronaldo wedding group photograph" width="720" height="960" decoding="async" />
+            <div class="mosaic-meta">
+              <span class="cat-tag tag-blue">Celebrity Event</span>
+              <strong>Ronaldo wedding group photo</strong>
+            </div>
+          </button>
+          <button class="mosaic-card" type="button" data-open="img_c8cb9fa489e4d903">
+            <img src="assets/thumbs/img_c8cb9fa489e4d903-display.webp" alt="Rainbow flags added to a World Cup stadium" width="960" height="720" decoding="async" />
+            <div class="mosaic-meta">
+              <span class="cat-tag tag-purple">Sports / Local Edit</span>
+              <strong>World Cup stadium pitch edit</strong>
+            </div>
+          </button>
+          <button class="mosaic-card" type="button" data-open="img_3d0c60912ad0e595">
+            <img src="assets/thumbs/img_3d0c60912ad0e595-display.webp" alt="A viral sunburn competition" width="720" height="720" decoding="async" />
+            <div class="mosaic-meta">
+              <span class="cat-tag tag-rose">Viral Hoax</span>
+              <strong>Viral sunburn competition</strong>
+            </div>
+          </button>
+          <button class="mosaic-card" type="button" data-open="img_07a35ec18eeda070">
+            <img src="assets/thumbs/img_07a35ec18eeda070-display.webp" alt="A viral service-dog story" width="600" height="750" decoding="async" />
+            <div class="mosaic-meta">
+              <span class="cat-tag tag-amber">Animal Story</span>
+              <strong>Service-dog medal claim</strong>
+            </div>
+          </button>
+          <button class="mosaic-card" type="button" data-open="img_0f8bef1e5ba4dda3">
+            <img src="assets/thumbs/img_0f8bef1e5ba4dda3-display.webp" alt="A vintage exterior baby car seat" width="640" height="640" decoding="async" />
+            <div class="mosaic-meta">
+              <span class="cat-tag tag-teal">Historical Claim</span>
+              <strong>Vintage exterior baby seat</strong>
+            </div>
+          </button>
+        </div>
+        <p class="mosaic-caption">Click any sample above to inspect the full-resolution image, crop status, and verified fact-checking source. All shown images are verified AI-generated or AI-edited.</p>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW & KEY FINDINGS ==================== -->
+    <section class="band band-white" id="overview">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">01 &middot; OVERVIEW &amp; FINDINGS</div>
+          <h2>Real stories. <em>Fabricated images.</em> A harder test.</h2>
+          <p class="section-lead">
+            Existing benchmarks test detectors across known generators or clean community uploads. WildAIGC-Bench captures the harder reality: photographic fabrications and subtle local edits that actually circulated online as evidence for public claims.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card pillar-blue">
+            <div class="pillar-num">01 / BROAD COVERAGE</div>
+            <h3>Across sources. Across events.</h3>
+            <p>Collected from 160+ news websites, fact-checking outlets, and social-media platforms spanning public figures, social affairs, disasters, commercial campaigns, and everyday scenes—retaining real circulation artifacts.</p>
+          </article>
+          <article class="pillar-card pillar-amber">
+            <div class="pillar-num">02 / TIMELY UPDATES</div>
+            <h3>New images circulate. Collection continues.</h3>
+            <p>Recurring multi-model retrieval, screening, and preliminary annotation continuously track newly circulating fabrications. Human-reviewed additions enter versioned releases (V1 &rarr; V2 &rarr; V3) while archived splits stay frozen.</p>
+          </article>
+          <article class="pillar-card pillar-teal">
+            <div class="pillar-num">03 / HUMAN-VERIFIED LABELS</div>
+            <h3>Every image reviewed. Every label supported.</h3>
+            <p>Each included image is manually audited against image-specific provenance—creator disclosures, platform watermarks, original reference photos, or published fact-checks. No AI detector is ever used to select samples.</p>
+          </article>
+        </div>
+
+        <!-- Headline Empirical Findings (Inspired by LOKI / DocGallery) -->
+        <div class="findings-panel">
+          <div class="findings-head">
+            <span class="findings-tag">KEY EMPIRICAL FINDINGS · V3 (600 AI + 638 REAL)</span>
+            <h3>What happens when 24 detectors meet the wild?</h3>
+          </div>
+          <div class="findings-grid">
+            <div class="finding-item">
+              <div class="finding-metric metric-red">&minus;21 to &minus;71 pp</div>
+              <h4>Severe cross-benchmark recall drop</h4>
+              <p>Every single evaluated visual classifier and MLLM drops sharply compared to its 9-benchmark external mean. Top classifiers like PE-518 (93.5% external) fall to 22.8% recall on WildAIGC-Bench.</p>
+            </div>
+            <div class="finding-item">
+              <div class="finding-metric metric-amber">37% Blind Spot</div>
+              <h4>Shared failure across detectors</h4>
+              <p>On 37% of circulating AI images, at least three-quarters of evaluated detectors predict "real." High recall alone can be misleading: FakeVLM reaches 66.5% recall only at a 49.5% false-positive rate.</p>
+            </div>
+            <div class="finding-item">
+              <div class="finding-metric metric-blue">Crop Divergence</div>
+              <h4>Opposite effects of cropping context</h4>
+              <p>Cropping away surrounding post/screenshot framing improves recall for most specialist classifiers, but <em>reduces</em> recall for most general-purpose MLLMs—showing MLLMs leverage surrounding context cues.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE GALLERY ==================== -->
+    <section class="band band-parchment" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">02 &middot; IN-THE-WILD GALLERY</div>
+          <h2>Looks familiar. <em>Look again.</em></h2>
+          <p class="section-lead">
+            Explore curated AI-generated and locally edited images from real online circulation. Fact-checking context supports human verification, whereas evaluated detectors receive the image alone.
+          </p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter gallery by category">
+            <button class="pill active" type="button" data-gallery-filter="all" aria-pressed="true">All Examples (9)</button>
+            <button class="pill" type="button" data-gallery-filter="viral" aria-pressed="false">News &amp; Viral</button>
+            <button class="pill" type="button" data-gallery-filter="historical" aria-pressed="false">Historical &amp; Disaster</button>
+            <button class="pill" type="button" data-gallery-filter="edited" aria-pressed="false">Local Edits &amp; Posters</button>
+          </div>
+          <div class="gallery-hint">Click any card to inspect full resolution &amp; source provenance</div>
+        </div>
+
+        <!-- Featured Spotlight + Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated cleanly from JS / SSR fallback -->
+          <noscript>
+            <p>Enable JavaScript to browse the interactive gallery with category filters and lightbox inspection.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== V3 REAL-IMAGE CONTROLS (INTERACTIVE SLIDER) ==================== -->
+    <section class="band band-cool" id="controls">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">03 &middot; V3 REAL-IMAGE CONTROLS &amp; EDITING ORIGINALS</div>
+          <h2>Real photographs <em>behind AI edits.</em></h2>
+          <p class="section-lead">
+            V3 introduces 638 source-supported, human-reviewed real photographs for false-positive evaluation—including 44 confirmed reference links that pair AI-edited fabrications directly with their authentic originals.
+          </p>
+        </div>
+
+        <div class="pairs-stack">
+          <!-- Pair 1: Pixel-aligned Before/After Interactive Curtain Slider -->
+          <article class="pair-card">
+            <div class="pair-head">
+              <div>
+                <span class="pair-badge">Confirmed Editing Original &middot; Local Object Removal</span>
+                <h3>Scooters removed from a fire-safety photograph</h3>
+                <p>Drag the handle left or right to compare the authentic photograph against the circulating AI-edited image—most detectors miss this localized edit even when they accept the original.</p>
+              </div>
+              <div class="pair-controls">
+                <div class="view-toggle" role="group" aria-label="Comparison view mode">
+                  <button class="vt-btn active" type="button" data-pair-view="slider" aria-pressed="true">Slider</button>
+                  <button class="vt-btn" type="button" data-pair-view="side" aria-pressed="false">Side by Side</button>
+                </div>
+                <a class="source-pill" href="https://m.dzplus.dzng.com/share/general/0/NEWS3607206EXIOSQGIKWEKV" target="_blank" rel="noopener">Source &amp; context &#8599;</a>
+              </div>
+            </div>
+
+            <!-- Interactive Slider View -->
+            <div class="compare-slider-wrap" id="pair1SliderView">
+              <div class="compare-stage" id="compareStage" tabindex="0" role="slider" aria-label="Compare real photograph and AI-edited image" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <img class="compare-img compare-after" src="assets/thumbs/v3_img_76fc6fb18853de4c.webp" alt="AI-edited image: Scooters removed from a fire-safety photograph" width="960" height="720" loading="lazy" decoding="async" />
+                <div class="compare-before-clip" id="compareClip">
+                  <img class="compare-img compare-before" src="assets/thumbs/v3_img_7c2a995eaa2cc312.webp" alt="Real photograph: Original fire-safety photograph with scooters" width="960" height="720" loading="lazy" decoding="async" />
+                </div>
+                <span class="compare-tag tag-left">REAL PHOTOGRAPH</span>
+                <span class="compare-tag tag-right">AI-EDITED</span>
+                <div class="compare-divider" id="compareDivider">
+                  <div class="compare-handle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 0v10l5-5-5-5z"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="compare-foot">
+                <span>Drag handle or use &larr; / &rarr; keys</span>
+                <div class="compare-links">
+                  <a href="assets/v3_img_7c2a995eaa2cc312.jpg" target="_blank" rel="noopener">Full Real (1080&times;810) &#8599;</a>
+                  <a href="assets/v3_img_76fc6fb18853de4c.jpg" target="_blank" rel="noopener">Full AI-Edited (1080&times;810) &#8599;</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Alternate View -->
+            <div class="pair-side-grid" id="pair1SideView" hidden>
+              <figure class="pair-fig">
+                <div class="pair-fig-bar"><span class="dot-real"></span> Real Photograph</div>
+                <a href="assets/v3_img_7c2a995eaa2cc312.jpg" target="_blank" rel="noopener">
+                  <img src="assets/thumbs/v3_img_7c2a995eaa2cc312.webp" alt="Real photograph: Scooters removed from a fire-safety photograph" loading="lazy" decoding="async" />
+                </a>
+              </figure>
+              <figure class="pair-fig">
+                <div class="pair-fig-bar"><span class="dot-ai"></span> AI-Edited Image</div>
+                <a href="assets/v3_img_76fc6fb18853de4c.jpg" target="_blank" rel="noopener">
+                  <img src="assets/thumbs/v3_img_76fc6fb18853de4c.webp" alt="AI-edited image: Scooters removed from a fire-safety photograph" loading="lazy" decoding="async" />
+                </a>
+              </figure>
+            </div>
+          </article>
+
+          <!-- Pair 2: Synchronized Side-by-Side (different framing/aspect ratio) -->
+          <article class="pair-card">
+            <div class="pair-head">
+              <div>
+                <span class="pair-badge">Confirmed Editing Original &middot; Attire &amp; Scene Alteration</span>
+                <h3>A police photograph altered with performer costumes</h3>
+                <p>The authentic group photograph (left) was cropped and locally edited into a fabricated dance-troupe scene (right) that circulated widely on social media.</p>
+              </div>
+              <div class="pair-controls">
+                <a class="source-pill" href="https://mothership.sg/2026/05/thai-police-dance-troupe/index.html" target="_blank" rel="noopener">Source &amp; context &#8599;</a>
+              </div>
+            </div>
+            <div class="pair-side-grid">
+              <figure class="pair-fig">
+                <div class="pair-fig-bar"><span class="dot-real"></span> Real Photograph <small>1280&times;903</small></div>
+                <a href="assets/v3_img_4c0cb698e6107641.jpg" target="_blank" rel="noopener">
+                  <img src="assets/thumbs/v3_img_4c0cb698e6107641.webp" alt="Real photograph: Police officers group photo" loading="lazy" decoding="async" />
+                </a>
+              </figure>
+              <figure class="pair-fig">
+                <div class="pair-fig-bar"><span class="dot-ai"></span> AI-Edited Image <small>1000&times;525</small></div>
+                <a href="assets/v3_img_afb899e0f96e98f6.png" target="_blank" rel="noopener">
+                  <img src="assets/thumbs/v3_img_afb899e0f96e98f6.webp" alt="AI-edited image: Police photograph altered with performer costumes" loading="lazy" decoding="async" />
+                </a>
+              </figure>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-footnote">
+          Note: The full real (638) and AI (600) cohorts are not completely source- or event-matched. Real labels reflect photographic provenance and human review, not a guarantee of a fully known editing history.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== EVALUATION & LEADERBOARD ==================== -->
+    <section class="band band-white" id="evaluation">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">04 &middot; EVALUATION &amp; LEADERBOARD</div>
+          <h2>Detect the fake. <em>Trust the real.</em></h2>
+          <p class="section-lead">
+            We evaluate 24 models (10 specialist visual classifiers + 14 multimodal LLMs) on V3 processed images. Balanced accuracy brings AI-image recall and real-image false alarms together into view.
+          </p>
+        </div>
+
+        <!-- Top-3 Highlight Strip -->
+        <div class="podium-grid">
+          <div class="podium-card podium-gold">
+            <div class="podium-rank">#1 Balanced Accuracy</div>
+            <div class="podium-name">Gemini-3.8-Flash</div>
+            <div class="podium-stats">
+              <span><strong>79.22%</strong> Bal. Acc</span>
+              <span>60.00% Recall</span>
+              <span><strong>1.57%</strong> FPR</span>
+            </div>
+          </div>
+          <div class="podium-card podium-silver">
+            <div class="podium-rank">#2 Balanced Accuracy</div>
+            <div class="podium-name">Kimi-K3</div>
+            <div class="podium-stats">
+              <span><strong>77.10%</strong> Bal. Acc</span>
+              <span>57.33% Recall</span>
+              <span>3.13% FPR</span>
+            </div>
+          </div>
+          <div class="podium-card podium-bronze">
+            <div class="podium-rank">#3 Balanced Accuracy</div>
+            <div class="podium-name">DeepSeek-V4.1-Flash</div>
+            <div class="podium-stats">
+              <span><strong>75.77%</strong> Bal. Acc</span>
+              <span>57.33% Recall</span>
+              <span>5.80% FPR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Chart 1: Recall vs FPR Trade-off Explorer -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <div>
+              <h3>Recall vs. Real-Image False Positive Rate</h3>
+              <p>Upper-left (high recall, low FPR) is optimal. Hover any point to inspect exact metrics and balanced accuracy.</p>
+            </div>
+            <div class="viz-controls">
+              <div class="segmented" role="group" aria-label="Zoom FPR range">
+                <button class="seg-btn active" type="button" data-scatter-zoom="focused" aria-pressed="true">Focused (FPR 0–30%)</button>
+                <button class="seg-btn" type="button" data-scatter-zoom="full" aria-pressed="false">Full Range (0–55%)</button>
+              </div>
+              <button class="icon-link-btn" type="button" data-figure="assets/v3_detection_tradeoff.svg?v=20261125" data-title="Paper Figure: V3 Recall vs. FPR Trade-off">
+                Paper Figure &#8599;
+              </button>
+            </div>
+          </div>
+          <div class="viz-legend-row">
+            <span><i class="swatch swatch-mllm"></i> Multimodal LLMs (14)</span>
+            <span><i class="swatch swatch-clf"></i> Specialist Classifiers (10)</span>
+            <span class="legend-note">Dashed diagonals show constant Balanced Accuracy contours (50%, 60%, 70%, 80%)</span>
+          </div>
+          <div class="scatter-container" id="scatterPlot"></div>
+        </div>
+
+        <!-- Interactive Chart 2: Cross-Benchmark Recall Drop Dumbbell Chart -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <div>
+              <h3>WildAIGC-Bench V3 vs. 9-Benchmark External Mean</h3>
+              <p>Comparing AI-image recall (%) on WildAIGC V3 processed images against the equally weighted mean across nine external benchmarks.</p>
+            </div>
+            <div class="viz-controls">
+              <div class="segmented" role="group" aria-label="Filter model family">
+                <button class="seg-btn active" type="button" data-filter="all" aria-pressed="true">All (19)</button>
+                <button class="seg-btn" type="button" data-filter="classifier" aria-pressed="false">Classifiers</button>
+                <button class="seg-btn" type="button" data-filter="mllm" aria-pressed="false">MLLMs</button>
+              </div>
+              <label class="select-wrap">
+                <span>Sort</span>
+                <select id="chartSort" aria-label="Sort recall comparison chart">
+                  <option value="drop">Largest Drop</option>
+                  <option value="recall">WildAIGC Recall</option>
+                  <option value="external">External Mean</option>
+                  <option value="original">Method Family</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="viz-legend-row">
+            <span><i class="swatch swatch-wild"></i> WildAIGC V3 (processed)</span>
+            <span><i class="swatch swatch-ext"></i> External 9-benchmark mean</span>
+            <span class="legend-note">AI-image recall (%) &middot; Drop in percentage points (pp)</span>
+          </div>
+          <div id="interactiveChart" class="dumbbell-chart" aria-label="Detector recall comparison"></div>
+          <noscript><img src="assets/recall_overview_v3.svg" alt="Recall comparison" /></noscript>
+        </div>
+
+        <!-- Interactive Leaderboard Tabs -->
+        <div class="leaderboard-card">
+          <div class="lb-top-bar">
+            <div class="lb-tabs" role="tablist" aria-label="Evaluation tables">
+              <button class="lb-tab active" type="button" role="tab" id="v3Tab" aria-selected="true" aria-controls="v3Panel" data-panel="v3Panel">
+                WildAIGC-Bench V3 Leaderboard
+                <small>24 models &middot; Recall, FPR, Bal. Acc &amp; Crop &Delta;</small>
+              </button>
+              <button class="lb-tab" type="button" role="tab" id="crossTab" aria-selected="false" aria-controls="crossPanel" data-panel="crossPanel">
+                Cross-Benchmark Matrix
+                <small>19 models &middot; 9 External Benchmarks vs. V3</small>
+              </button>
+            </div>
+
+            <div class="lb-tools" id="v3TableTools">
+              <input type="search" id="lbSearch" class="lb-search" placeholder="Filter method..." aria-label="Filter methods by name" />
+              <div class="segmented" role="group" aria-label="Filter leaderboard by family">
+                <button class="seg-btn active" type="button" data-lb-family="all" aria-pressed="true">All</button>
+                <button class="seg-btn" type="button" data-lb-family="classifier" aria-pressed="false">Classifiers</button>
+                <button class="seg-btn" type="button" data-lb-family="mllm" aria-pressed="false">MLLMs</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 1: Sortable V3 Leaderboard -->
+          <div id="v3Panel" role="tabpanel" aria-labelledby="v3Tab">
+            <div class="table-scroll" tabindex="0">
+              <table class="lb-table" id="v3ResultsTable">
+                <thead>
+                  <tr>
+                    <th class="col-rank">#</th>
+                    <th class="sortable" data-sort="method">Method <span class="sort-ind"></span></th>
+                    <th>Family</th>
+                    <th class="sortable sort-desc" data-sort="balanced_accuracy">Balanced Acc &uarr; <span class="sort-ind"></span></th>
+                    <th class="sortable" data-sort="processed_recall">AI Recall &uarr; <span class="sort-ind"></span></th>
+                    <th class="sortable" data-sort="fpr">Real FPR &darr; <span class="sort-ind"></span></th>
+                    <th class="sortable" data-sort="raw_recall">Raw Recall <span class="sort-ind"></span></th>
+                    <th class="sortable" data-sort="crop_delta">Crop &Delta; <span class="sort-ind"></span></th>
+                    <th class="sortable" data-sort="external_mean">Ext. Mean <span class="sort-ind"></span></th>
+                    <th class="sortable" data-sort="recall_drop">Drop (pp) <span class="sort-ind"></span></th>
+                  </tr>
+                </thead>
+                <tbody id="v3TableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer-note">
+              <span>Click any column header to sort. All metrics in %; Crop &Delta; = Processed &minus; Raw (pp). &mdash; indicates no corresponding 9-benchmark external evaluation.</span>
+              <a href="docs/detailed-results.md">Full Markdown Tables &#8599;</a>
+            </div>
+          </div>
+
+          <!-- Panel 2: Cross-Benchmark Heatmap Table -->
+          <div id="crossPanel" role="tabpanel" aria-labelledby="crossTab" hidden>
+            <div class="table-scroll" tabindex="0">
+              <table class="lb-table cross-table" id="crossTable">
+                <thead>
+                  <tr class="group-header">
+                    <th rowspan="2" class="sticky-col">Method</th>
+                    <th colspan="3" class="grp-std">Standard Benchmarks</th>
+                    <th colspan="6" class="grp-itw">In-the-Wild Benchmarks</th>
+                    <th colspan="1" class="grp-ours">Ours</th>
+                    <th rowspan="2" class="grp-mean">9-Bench Mean &uarr;</th>
+                  </tr>
+                  <tr>
+                    <th>EvalGen</th>
+                    <th>synthbuster</th>
+                    <th>UnivFD</th>
+                    <th>AIGIBench</th>
+                    <th>Chameleon</th>
+                    <th>SynthWildx</th>
+                    <th>WildRF</th>
+                    <th>RRDataset</th>
+                    <th>ITW-SM</th>
+                    <th class="col-ours">WildAIGC V3</th>
+                  </tr>
+                </thead>
+                <tbody id="crossTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer-note">
+              <span>AI-image recall (%) throughout this matrix. Subtle tinting indicates higher (green) vs. lower (amber/rose) recall.</span>
+              <a href="docs/cross-benchmark-v3.md">Cross-Benchmark Notes &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONSTRUCTION PIPELINE ==================== -->
+    <section class="band band-lavender" id="construction">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">05 &middot; BENCHMARK CONSTRUCTION</div>
+          <h2>From online circulation <em>to a curated test.</em></h2>
+          <p class="section-lead">
+            Trace the event. Link the evidence. Audit every image. General-purpose detector outputs are never used for sample selection, ensuring an unbiased test of real-world generalization.
+          </p>
+        </div>
+
+        <!-- 4-Step Editorial Workflow Cards (Inspired by DocGallery) -->
+        <div class="pipeline-steps">
+          <article class="step-card step-1">
+            <div class="step-num">01</div>
+            <h4>Event-Driven Discovery</h4>
+            <p>Recurring scheduled searches across news outlets, fact-checking sites, and social posts surface newly circulating visual claims using GPT, Gemini, and Qwen.</p>
+          </article>
+          <article class="step-card step-2">
+            <div class="step-num">02</div>
+            <h4>Evidence Linking</h4>
+            <p>Each candidate is linked to its source page, accompanying claim, creator disclosure, watermark finding, or authentic editing original before human review.</p>
+          </article>
+          <article class="step-card step-3">
+            <div class="step-num">03</div>
+            <h4>Human Verification</h4>
+            <p>Reviewers inspect image-level evidence to distinguish fabricated visuals from genuine photos paired with false captions, auditing both AI and real cohorts.</p>
+          </article>
+          <article class="step-card step-4">
+            <div class="step-num">04</div>
+            <h4>Dual-View Release</h4>
+            <p>Retains raw circulating files alongside cropped target regions (without resizing) and versioned snapshots so detectors can be benchmarked reproducibly.</p>
+          </article>
+        </div>
+
+        <figure class="paper-figure-card">
+          <button class="figure-trigger" type="button" data-figure="assets/construction_pipeline.svg" data-title="WildAIGC-Bench Construction and Annotation Pipeline">
+            <img src="assets/construction_pipeline.svg" alt="Collection and annotation workflow with provenance example" loading="lazy" decoding="async" />
+            <span class="figure-zoom-pill">Expand Full Figure &#8599;</span>
+          </button>
+          <figcaption>
+            <span>End-to-end collection, evidence verification, and provenance annotation pipeline.</span>
+            <a href="https://github.com/YuZijian/WildAIGC-Bench/blob/main/docs/dataset.md" target="_blank" rel="noopener">Read Construction Protocol &#8599;</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== DATA PROFILE ==================== -->
+    <section class="band band-sage" id="profile">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">06 &middot; DATA PROFILE</div>
+          <h2>The collection, <em>in perspective.</em></h2>
+          <p class="section-lead">
+            WildAIGC-Bench is a curated challenge set rather than a uniform sample of the web. Resolution distributions and recorded report sources make its real-world scope transparent.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-card">
+            <div class="profile-card-head">
+              <h3>Short-Edge Resolution (600 AI Images)</h3>
+              <span class="profile-meta">Median: 720 px raw &middot; 700 px processed</span>
+            </div>
+            <div id="resolutionChart" class="mini-bar-chart"></div>
+            <p class="profile-note">Compares raw circulating files vs. processed target crops (126 cropped, no resizing). Range: 197 px to 3,072 px.</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-card-head">
+              <h3>Top Recorded Report Websites</h3>
+              <span class="profile-meta">160+ unique domains across news &amp; fact-checkers</span>
+            </div>
+            <div id="sourcesChart" class="mini-horiz-chart"></div>
+            <p class="profile-note">Counts reflect the recorded source-page domain per sample, not necessarily the original social platform where the image first appeared.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUICKSTART, RELEASES & CITATION ==================== -->
+    <section class="band band-dark" id="citation">
+      <div class="container">
+        <div class="dark-grid">
+          <!-- Left: Quickstart + Releases -->
+          <div class="dark-col">
+            <div class="section-eyebrow dark-eyebrow">07 &middot; QUICKSTART &amp; RELEASES</div>
+            <h2 class="dark-h2">Get started in <em>seconds.</em></h2>
+            <p class="dark-lead">Load the full V3 benchmark directly via Hugging Face <code>datasets</code>, or pin historical V1/V2 revisions for exact reproduction.</p>
+
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>PYTHON &middot; HUGGING FACE DATASETS</span>
+                <button class="copy-btn" type="button" data-copy-target="quickstartCode">Copy</button>
+              </div>
+              <pre><code id="quickstartCode">from datasets import load_dataset
+
+ds = load_dataset("yuzj1997yzj/WildAIGC-Bench", split="test")
+ai   = ds.filter(lambda x: x["label"] == "aigc")  # 600 images
+real = ds.filter(lambda x: x["label"] == "real")  # 638 images
+sample = ds[0]  # sample["processed_image"], sample["raw_image"]</code></pre>
+            </div>
+
+            <div class="release-list">
+              <a class="release-row latest" href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench" target="_blank" rel="noopener">
+                <span class="rel-tag">V3.0 &middot; Latest</span>
+                <span class="rel-desc">1,238 images (600 AI + 638 real controls, 44 edit pairs)</span>
+                <span class="rel-arrow">&#8599;</span>
+              </a>
+              <a class="release-row" href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/a446d52c5f59e18e87266ca96c0ca48193a422ac" target="_blank" rel="noopener">
+                <span class="rel-tag">V2.0 &middot; Frozen</span>
+                <span class="rel-desc">600 AI images (retained unchanged in V3)</span>
+                <span class="rel-arrow">&#8599;</span>
+              </a>
+              <a class="release-row" href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/0b043a1dd41e694749227af8610930cc86049747" target="_blank" rel="noopener">
+                <span class="rel-tag">V1.0 &middot; Frozen</span>
+                <span class="rel-desc">407 human-reviewed AI images (initial release)</span>
+                <span class="rel-arrow">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: BibTeX Citation -->
+          <div class="dark-col">
+            <div class="section-eyebrow dark-eyebrow">CITATION</div>
+            <h2 class="dark-h2">Cite <em>WildAIGC-Bench</em></h2>
+            <p class="dark-lead">The arXiv v3 technical report presents the full V3 evaluation across 600 AI images and 638 real photographs. Please cite our work if you use this benchmark.</p>
+
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span>BIBTEX</span>
+                <button class="copy-btn" type="button" data-copy-target="citationText">Copy</button>
+              </div>
+              <pre><code id="citationText">@misc{yu2026wildaigcbench,
   title={WildAIGC-Bench: Can AI Image Detectors Handle the Wild?},
   author={Zijian Yu and Hangwei Zhang and Shunxin Chen and Jun Lan and Huijia Zhu and Weiqiang Wang and Jianfu Zhang},
   year={2026},
@@ -16,4 +739,72 @@
   archivePrefix={arXiv},
   primaryClass={cs.CV},
   url={https://arxiv.org/abs/2610.28087}
-}</code></pre><span aria-live="polite" id="citationStatus" role="status"></span></div><div class="resource-footer"><span>WildAIGC-Bench</span><div class="footer-links"><a href="https://github.com/YuZijian/WildAIGC-Bench/issues">Issues ↗</a><a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/blob/main/LICENSE">License ↗</a><a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/0b043a1dd41e694749227af8610930cc86049747">V1 archive ↗</a><a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/tree/a446d52c5f59e18e87266ca96c0ca48193a422ac">V2 archive ↗</a><a href="#top">Back to top ↑</a></div></div><p class="rights-note">Third-party image rights remain with their respective holders.</p></div></section></main><dialog aria-labelledby="dialogTitle" id="sampleDialog"><div class="dialog-header"><div><span class="dialog-id" id="dialogId"></span><h2 id="dialogTitle"></h2></div><button aria-label="Close image viewer" class="dialog-close" id="closeDialog">×</button></div><div class="dialog-toolbar"><span id="dialogStatus"></span><a id="fullImageLink" rel="noopener noreferrer" target="_blank">Open full-resolution file ↗</a></div><div class="dialog-image-wrap"><img alt="" id="dialogImage"/></div><div class="dialog-bottom"><span id="dialogDimensions"></span><a id="dialogSource" rel="noopener noreferrer" target="_blank">Source &amp; context ↗</a></div></dialog><dialog id="figureDialog"><div class="figure-dialog-top"><h3 id="figureTitle"></h3><button aria-label="Close figure" id="closeFigure">×</button></div><img alt="" id="figureImage"/><a id="figureOriginal" rel="noopener" target="_blank">Open original ↗</a></dialog></body></html>
+}</code></pre>
+            </div>
+            <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+
+            <div class="contact-card">
+              <div><strong>Contact:</strong> Zijian Yu (<a href="mailto:yuzijian.yzj@antgroup.com">yuzijian.yzj@antgroup.com</a>)</div>
+              <div><strong>Corresponding:</strong> Jun Lan (<a href="mailto:yelan.lj@antgroup.com">yelan.lj@antgroup.com</a>)</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="24" height="24" />
+            <span>WildAIGC-Bench</span>
+            <span class="footer-sep">&middot;</span>
+            <span class="rights-note">Third-party image rights remain with their respective holders.</span>
+          </div>
+          <div class="footer-links">
+            <a href="https://arxiv.org/abs/2610.28087" target="_blank" rel="noopener">Paper</a>
+            <a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench" target="_blank" rel="noopener">Dataset</a>
+            <a href="https://github.com/YuZijian/WildAIGC-Bench" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/YuZijian/WildAIGC-Bench/issues" target="_blank" rel="noopener">Issues</a>
+            <a href="https://huggingface.co/datasets/yuzj1997yzj/WildAIGC-Bench/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+            <a href="#top">Top &uarr;</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sample Inspection Lightbox Dialog -->
+  <dialog id="sampleDialog" class="modal-dialog" aria-labelledby="dialogTitle">
+    <div class="modal-head">
+      <div>
+        <span class="modal-id" id="dialogId"></span>
+        <h3 id="dialogTitle"></h3>
+      </div>
+      <button class="modal-close" id="closeDialog" type="button" aria-label="Close image viewer">&times;</button>
+    </div>
+    <div class="modal-bar">
+      <span id="dialogStatus"></span>
+      <a id="fullImageLink" href="#" target="_blank" rel="noopener noreferrer">Open full-resolution file &#8599;</a>
+    </div>
+    <div class="modal-stage">
+      <img id="dialogImage" src="" alt="" />
+    </div>
+    <div class="modal-foot">
+      <span id="dialogDimensions"></span>
+      <a id="dialogSource" class="source-pill" href="#" target="_blank" rel="noopener noreferrer">Source &amp; fact-check context &#8599;</a>
+    </div>
+  </dialog>
+
+  <!-- Figure Lightbox Dialog -->
+  <dialog id="figureDialog" class="modal-dialog modal-wide" aria-labelledby="figureTitle">
+    <div class="modal-head">
+      <h3 id="figureTitle"></h3>
+      <button class="modal-close" id="closeFigure" type="button" aria-label="Close figure viewer">&times;</button>
+    </div>
+    <div class="modal-stage modal-stage-light">
+      <img id="figureImage" src="" alt="" />
+    </div>
+    <div class="modal-foot">
+      <span>High-resolution benchmark figure</span>
+      <a id="figureOriginal" class="source-pill" href="#" target="_blank" rel="noopener">Open original asset &#8599;</a>
+    </div>
+  </dialog>
+</body>
+</html>
